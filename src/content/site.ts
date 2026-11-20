@@ -5,7 +5,6 @@ export const site = {
   name: "Priyanshi Jain",
   shortName: "Priyanshi",
   role: ["TODO", "ROLE"], // two lines in the hero, e.g. ["PRODUCT", "DESIGNER"]
-  creatingSince: 2020, // TODO
   email: "hello@example.com", // TODO
   photo: { src: "/priyanshi.jpg", alt: "Portrait of Priyanshi Jain" },
   seo: {
@@ -13,6 +12,30 @@ export const site = {
     description: "TODO: one-line description of Priyanshi and her work.",
   },
   socials: [] as { label: string; href: string }[], // TODO
+  hero: {
+    year: `©${new Date().getFullYear()}`,
+    creatingSince: "/CREATING SINCE 2020", // TODO year
+  },
+  bio: {
+    greeting: "Hey!",
+    intro: "TODO: I'm Priyanshi, a [role] based in [city], currently working on [thing].",
+    paragraphs: [
+      "TODO: What you do and what you focus on, in one or two sentences.",
+      "TODO: What you've built or shipped so far, and who it helped.",
+    ],
+    cta: { label: "Get Started", href: "/#contact" },
+  },
+  tagline:
+    "TODO: One long sentence about how you work and what you care about, revealed word by word as the visitor scrolls down the page.",
+  services: {
+    heading: "Services",
+    items: [
+      { title: "TODO Service one", items: ["Sub-item", "Sub-item", "Sub-item"] },
+      { title: "TODO Service two", items: ["Sub-item", "Sub-item", "Sub-item"] },
+      { title: "TODO Service three", items: ["Sub-item", "Sub-item", "Sub-item"] },
+      { title: "TODO Service four", items: ["Sub-item", "Sub-item", "Sub-item"] },
+    ],
+  },
   nav: {
     links: [
       { label: "Home", href: "/#hero-section" },

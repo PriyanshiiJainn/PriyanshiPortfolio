@@ -3,7 +3,7 @@
 Code replica of https://majd-portfolio.framer.website/ (built in Framer), rebuilt with Priyanshi Jain's own name and content. Photo: `pfp.jpg` (move to `public/priyanshi.jpg` during setup).
 
 ## Status
-Phases 0–2 done (2026-11-21): design capture, setup, layout (Nav, Footer, Reveal, RevealText, Button, RollingText, Grain). Home page is a placeholder of stub sections. Placeholder content in `site.ts` until real content arrives.
+Phases 0–3 done (2026-11-21): design capture, setup, layout (Nav, Footer, Reveal, RevealText, Button, RollingText, Grain), home sections 1–4 (Hero, Bio + PhotoScroll flip, Tagline, Services). Works and Contact are still stubs. The sticky photo flip is desktop-only (≥1280px); below that the photo sits inline in the bio. Placeholder content in `site.ts` until real content arrives.
 
 ## Tech stack
 | Layer | Choice |
