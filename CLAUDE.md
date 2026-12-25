@@ -36,7 +36,7 @@ Left out of the reference on purpose: GitHub Activity graph, globe section, dark
 - About: disc list 14.5px / 1.75, underlined terms; project names show a hover preview card (desktop).
 - Experience: 40px initial badge, company 16px/500, mono dates 11.5px, role · location 13.5px muted; chevron toggles a panel with paragraph, bullets, mono labels, chips (pop-in) and link chips.
 - Projects: rows, image (214px framed "window" on a dotted card) and text side by side, side alternating; status dot (LIVE green / BUILDING ring), tags, "Live" pill.
-- Skills: 150px mono uppercase label + chips per row.
+- Skills: 150px mono uppercase label + chips per row, each with a coloured icon from `ui/skillIcon.tsx` (Simple Icons paths, keyed by skill name).
 - Closing: centred 22px line with bold end, big "Book a free call" pill; footer credit 13px.
 
 ## Colors

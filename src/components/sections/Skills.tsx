@@ -1,5 +1,6 @@
 import { site } from "@/content/site";
 import { Chip, SectionTitle } from "@/components/ui/Chip";
+import { skillIcon } from "@/components/ui/skillIcon";
 
 export function Skills() {
   return (
@@ -13,7 +14,7 @@ export function Skills() {
           <span className="pb-1 font-mono text-[11px] tracking-[0.07em] text-mut uppercase md:pt-[9px] md:pb-0">{g.label}</span>
           <div className="flex flex-wrap">
             {g.items.map((s) => (
-              <Chip key={s} label={s} />
+              <Chip key={s} label={s} icon={skillIcon(s)} />
             ))}
           </div>
         </div>

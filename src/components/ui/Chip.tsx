@@ -1,13 +1,13 @@
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 /** Light bordered tag with lift + shine on hover (rakshity.me .rk-chip / .rk-sk). */
-export function Chip({ label, style, className = "" }: { label: string; style?: CSSProperties; className?: string }) {
+export function Chip({ label, icon, style, className = "" }: { label: string; icon?: ReactNode; style?: CSSProperties; className?: string }) {
   return (
     <span
       style={style}
       className={`chip-hover my-[3px] mr-[7px] inline-flex items-center gap-[7px] rounded-lg border border-line-2 bg-surface py-[5px] pr-[11px] pl-[9px] text-[12.5px] text-mut-2 shadow-[0_1px_1px_rgb(0_0_0/0.03)] ${className}`}
     >
-      <span aria-hidden className="size-1.5 rounded-full bg-mut-4" />
+      {icon ?? <span aria-hidden className="size-1.5 rounded-full bg-mut-4" />}
       {label}
     </span>
   );
