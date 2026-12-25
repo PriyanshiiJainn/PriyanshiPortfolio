@@ -40,7 +40,14 @@ export function Projects() {
             <div className={`px-4 pt-4 md:p-[22px] ${flip ? "md:order-2" : ""}`}>
               <div className="group relative h-[214px] overflow-hidden rounded-xl border border-line bg-shot">
                 <DotField color="10 10 30" baseAlpha={0.12} peakAlpha={0.55} />
-                <div className="absolute inset-x-[15%] top-[34px] -bottom-px overflow-hidden rounded-t-[9px] bg-surface shadow-[0_14px_30px_-10px_rgb(10_10_30/0.45),0_0_0_1px_rgb(10_10_30/0.12)] transition-transform duration-400 ease-out-soft group-hover:scale-105 motion-reduce:transition-none">
+                <div
+                  className={`absolute overflow-hidden ${
+                    p.imageRatio
+                      ? "inset-x-[5%] top-1/2 -translate-y-1/2 rounded-[9px]"
+                      : "inset-x-[15%] top-[34px] -bottom-px rounded-t-[9px]"
+                  } bg-surface shadow-[0_14px_30px_-10px_rgb(10_10_30/0.45),0_0_0_1px_rgb(10_10_30/0.12)] transition-transform duration-400 ease-out-soft group-hover:scale-105 motion-reduce:transition-none`}
+                  style={p.imageRatio ? { aspectRatio: p.imageRatio } : undefined}
+                >
                   {p.image ? (
                     <Image src={p.image} alt={`${p.name} screenshot`} fill sizes="(min-width: 721px) 300px, 90vw" className={`object-cover ${p.imageAlign === "left" ? "object-left-top" : "object-top"}`} />
                   ) : (

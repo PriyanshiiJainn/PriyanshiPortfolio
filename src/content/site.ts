@@ -13,6 +13,7 @@ export type Link = { label: string; href: string };
 /** One row in Experience or Volunteering. Rows with no bullets, groups or links don't expand. */
 export type Entry = {
   company: string;
+  logo?: string; // square image; without one the badge shows the first letter
   role: string;
   location?: string;
   period?: string;
@@ -35,6 +36,7 @@ export type Project = {
   linkLabel?: string;
   image?: string;
   imageAlign?: "left"; // keep the left edge visible when the screenshot is cropped
+  imageRatio?: number; // width / height; set it to show a wide image uncropped
   stats?: Stat[];
 };
 
@@ -88,7 +90,7 @@ export const site = {
         ", ",
         { label: "Crimps", href: "https://chromewebstore.google.com/detail/fdmpkamjbcmnngiinacfgpamkcepfejn", note: "(Chrome extension)", image: "/projects/crimps.webp" },
         " and ",
-        { label: "Fleck", href: "#projects", note: "(peer-to-peer live streaming)" },
+        { label: "Fleck", href: "#projects", note: "(peer-to-peer live streaming)", image: "/projects/fleck-stats.webp" },
         ".",
       ],
     ] as Rich[],
@@ -111,6 +113,7 @@ export const site = {
     items: [
       {
         company: "Aiforge Tech Private Limited (FINN)",
+        logo: "/logos/aiforge.webp",
         role: "Full Stack Engineering Intern",
         location: "Remote",
         period: "May 2026 - Oct 2026",
@@ -126,6 +129,7 @@ export const site = {
       },
       {
         company: "LOSC",
+        logo: "/logos/losc-optica.webp",
         role: "Web Development Lead",
         period: "Jan 2026 - Present",
         summary: "Leading the team behind a full-stack CMS that lets non-technical users manage content on their own.",
@@ -139,6 +143,7 @@ export const site = {
       },
       {
         company: "TEDxLNMIIT",
+        logo: "/logos/tedx.webp",
         role: "Front End Engineer",
         period: "Sep 2025 - Jan 2026",
         summary: "Developed the official event website with a responsive UI and GSAP and Three.js animations.",
@@ -157,16 +162,14 @@ export const site = {
     items: [
       {
         name: "Fleck",
-        description: "Live streaming where viewers on the same network share video segments peer-to-peer, cutting server bandwidth by 82% with 16 simulated viewers.",
+        description: "Live streaming where viewers on the same network share video segments peer-to-peer, cutting server bandwidth by 82% (19.2 to 3.5 Mb/s) with 16 simulated viewers.",
         bullets: [
           "Stall-free simulated playback with screens within 30 ms, by syncing viewers to one clock with server fallback.",
           "Tested on real devices across 3 networks: one phone got 81% of its video from peers, hash-checked by SHA-256.",
         ],
         tags: ["Next.js", "React", "hls.js", "WebRTC", "Node.js", "WebSockets", "Go", "FFmpeg", "Cloudflare Tunnel"],
-        stats: [
-          { label: "Server only", value: "19.2 Mb/s", share: 1 },
-          { label: "With Fleck", value: "3.5 Mb/s", share: 3.5 / 19.2 },
-        ],
+        image: "/projects/fleck-stats.webp",
+        imageRatio: 1879 / 876,
       },
       {
         name: "Wallet",
@@ -199,15 +202,14 @@ export const site = {
         imageAlign: "left",
       },
       {
-        // The game's site now says "Christmas Showdown is closed.", so there is no link. Reopened? Set status "live" and href.
         name: "Christmas Showdown",
-        status: "ended",
-        description: "A browser-based 5v5 multiplayer 3D snowball game.",
+        status: "live",
+        description: "A browser-based 5v5 multiplayer 3D snowball game with 500+ visitors.",
         tags: ["Multiplayer", "3D", "Browser game"],
-        stats: [
-          { label: "Visitors", value: "500+" },
-          { label: "Teams", value: "5v5" },
-        ],
+        href: "https://christmas-showdown.pages.dev/",
+        linkLabel: "Play",
+        image: "/projects/christmas-showdown.webp",
+        imageRatio: 16 / 9,
       },
     ] as Project[],
     liveLabel: "Live",
@@ -234,7 +236,7 @@ export const site = {
     facts: [
       [{ label: "Codeforces", href: "https://codeforces.com/profile/shamrocks" }, " rating of ", { u: "1025" }, "."],
       ["Built and sold ", { label: "PebbleLog", href: "https://priyanshiijainn.github.io/pebblelog/", image: "/projects/pebblelog.webp" }, "."],
-      ["Launched Christmas Showdown, a multiplayer game with ", { u: "500+ visitors" }, "."],
+      ["Launched ", { label: "Christmas Showdown", href: "https://christmas-showdown.pages.dev/", image: "/projects/christmas-showdown.webp" }, ", a multiplayer game with ", { u: "500+ visitors" }, "."],
     ] as Rich[],
   },
 
@@ -243,13 +245,14 @@ export const site = {
     items: [
       {
         company: "BloodConnect",
+        logo: "/logos/bloodconnect.webp",
         role: "Camp Executive",
         bullets: [
           "Organized blood donation camps by coordinating with blood banks, hospitals, donors and organizers.",
           "Trained and guided a team of 15 volunteers, taking on operational responsibility in real-world settings.",
         ],
         groups: [],
-        links: [],
+        links: [{ label: "Certificate", href: "/bloodconnect-certificate.pdf" }],
       },
     ] as Entry[],
   },

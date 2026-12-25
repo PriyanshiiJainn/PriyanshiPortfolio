@@ -52,4 +52,4 @@ src/content/site.ts
 ```
 
 ## Content still needed
-Banner image, a link or screenshot for Fleck, a screenshot for Christmas Showdown (its site says it is closed, so it is marked ENDED with no link).
+Banner image, a link for Fleck.
