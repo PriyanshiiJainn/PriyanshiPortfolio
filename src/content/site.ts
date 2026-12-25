@@ -1,59 +1,275 @@
 // All site copy lives here. Components read from this file and never hard-code text.
-// Placeholder values marked TODO until Priyanshi's real content is in.
+// Source: Priyanshi's resume (public/resume.pdf). Values marked TODO are still missing.
+
+/** A line of text where some parts are highlighted: plain strings, underlined terms, or terms with a hover preview. */
+export type Rich = (
+  | string
+  | { u: string } // underlined emphasis
+  | { label: string; href: string; note?: string; image?: string } // project with hover preview card
+)[];
+
+export type Link = { label: string; href: string };
+
+/** One row in Experience or Volunteering. Rows with no bullets, groups or links don't expand. */
+export type Entry = {
+  company: string;
+  role: string;
+  location?: string;
+  period?: string;
+  summary?: string;
+  bullets: string[];
+  groups: { label: string; items: string[] }[];
+  links: Link[];
+};
+
+/** A number shown in place of a screenshot. `share` (0 to 1) draws a bar. */
+export type Stat = { label: string; value: string; share?: number };
+
+export type Project = {
+  name: string;
+  status?: "live" | "building" | "ended";
+  description: string;
+  bullets?: string[];
+  tags: string[];
+  href?: string;
+  linkLabel?: string;
+  image?: string;
+  imageAlign?: "left"; // keep the left edge visible when the screenshot is cropped
+  stats?: Stat[];
+};
 
 export const site = {
   name: "Priyanshi Jain",
-  shortName: "Priyanshi",
-  role: ["TODO", "ROLE"], // two lines in the hero, e.g. ["PRODUCT", "DESIGNER"]
-  email: "hello@example.com", // TODO
-  photo: { src: "/priyanshi.jpg", alt: "Portrait of Priyanshi Jain" },
+  // Typed out one by one under the name.
+  roles: ["AI Full Stack Engineer", "Indie Developer", "Game Developer"],
+  email: "jainpriyanshi044@gmail.com",
+  // Cal.com / Calendly link. Opens in the "Book a call" sheet. Leave "" to make the button email instead.
+  bookingUrl: "https://cal.com/priyanshi-jain",
+  bookingSubject: "Book a call",
+  photo: { src: "/pfp.jpg", alt: "Priyanshi Jain" },
+  // Wide image at the top of the page (shown in grayscale). Leave undefined for a dotted placeholder.
+  banner: undefined as string | undefined, // TODO e.g. "/banner.jpg"
   seo: {
-    title: "Priyanshi Jain — Portfolio",
-    description: "TODO: one-line description of Priyanshi and her work.",
+    title: "Priyanshi Jain | AI Full Stack Developer",
+    description:
+      "Priyanshi Jain is an AI full stack developer building web apps, realtime systems and AI tools with Next.js, Node.js and PostgreSQL.",
   },
-  socials: [] as { label: string; href: string }[], // TODO
+
+  nav: [
+    { label: "Home", href: "#hero" },
+    { label: "Experience", href: "#experience" },
+    { label: "Connect", href: "#connect" },
+    { label: "Skills", href: "#skills" },
+    { label: "Projects", href: "#projects" },
+  ] as Link[],
+
   hero: {
-    year: `©${new Date().getFullYear()}`,
-    creatingSince: "/CREATING SINCE 2020", // TODO year
+    bookLabel: "Book a call",
+    emailLabel: "Send an email",
   },
-  bio: {
-    greeting: "Hey!",
-    intro: "TODO: I'm Priyanshi, a [role] based in [city], currently working on [thing].",
-    paragraphs: [
-      "TODO: What you do and what you focus on, in one or two sentences.",
-      "TODO: What you've built or shipped so far, and who it helped.",
-    ],
-    cta: { label: "Get Started", href: "/#contact" },
+
+  about: {
+    heading: "About",
+    facts: [
+      [
+        { u: "AI Full Stack Developer" },
+        " leading web development at LOSC.",
+      ],
+      [
+        "Summer interned at an AI startup, Aiforge Tech (FINN), and got retained to continue, the ",
+        { u: "only one from a cohort of 12" },
+        " to receive this opportunity. Built authentication, MCP and Tele-CRM, and moved ",
+        { u: "54K+ contacts" },
+        " from the browser to a shared backend.",
+      ],
+      [
+        "I've built ",
+        { label: "PebbleLog", href: "https://priyanshiijainn.github.io/pebblelog/", note: "(desktop to-do widget)", image: "/projects/pebblelog.webp" },
+        ", ",
+        { label: "Crimps", href: "https://chromewebstore.google.com/detail/fdmpkamjbcmnngiinacfgpamkcepfejn", note: "(Chrome extension)", image: "/projects/crimps.webp" },
+        " and ",
+        { label: "Fleck", href: "#projects", note: "(peer-to-peer live streaming)" },
+        ".",
+      ],
+    ] as Rich[],
   },
-  tagline:
-    "TODO: One long sentence about how you work and what you care about, revealed word by word as the visitor scrolls down the page.",
-  services: {
-    heading: "Services",
-    items: [
-      { title: "TODO Service one", items: ["Sub-item", "Sub-item", "Sub-item"] },
-      { title: "TODO Service two", items: ["Sub-item", "Sub-item", "Sub-item"] },
-      { title: "TODO Service three", items: ["Sub-item", "Sub-item", "Sub-item"] },
-      { title: "TODO Service four", items: ["Sub-item", "Sub-item", "Sub-item"] },
-    ],
-  },
-  nav: {
+
+  connect: {
+    heading: "Connect",
     links: [
-      { label: "Home", href: "/#hero-section" },
-      { label: "About Me", href: "/#bio-section" },
-      { label: "Services", href: "/#services" },
-      { label: "Works", href: "/#work-section" },
-      { label: "Contact", href: "/#contact" },
-    ],
-    openMenu: "Open menu",
-    closeMenu: "Close menu",
+      { label: "Resume", href: "/resume.pdf" },
+      { label: "LinkedIn", href: "https://www.linkedin.com/in/priyanshiijainn/" },
+      { label: "GitHub", href: "https://github.com/priyanshiijainn" },
+      { label: "X", href: "https://x.com/prii_jainn" },
+      { label: "Codeforces", href: "https://codeforces.com/profile/shamrocks" },
+    ] as Link[],
   },
+
+  experience: {
+    heading: "Experience",
+    linksLabel: "Links",
+    items: [
+      {
+        company: "Aiforge Tech Private Limited (FINN)",
+        role: "Full Stack Engineering Intern",
+        location: "Remote",
+        period: "May 2026 - Oct 2026",
+        summary: "Retained after the summer internship, the only one from a cohort of 12 interns to receive this opportunity.",
+        bullets: [
+          "Moved 54K+ contacts from browser storage to a shared backend by rebuilding the tele-CRM contacts system, improving load times and giving the whole team persistent data.",
+          "Built authentication for the platform.",
+          "Reduced slow manual QA by building an MCP integration that lets authenticated AI clients use platform features.",
+          "Automated contact enrichment by combining HMAC-verified webhooks, Redis background jobs and polling fallbacks.",
+        ],
+        groups: [{ label: "Tech", items: ["Node.js", "Express", "PostgreSQL", "Redis", "MCP", "Webhooks"] }],
+        links: [],
+      },
+      {
+        company: "LOSC",
+        role: "Web Development Lead",
+        period: "Jan 2026 - Present",
+        summary: "Leading the team behind a full-stack CMS that lets non-technical users manage content on their own.",
+        bullets: [
+          "Secured the backend with role-based access and validated inputs by building REST APIs with NextAuth and Zod.",
+          "Made queries efficient and environments consistent by using Prisma ORM over MySQL in a Dockerized setup.",
+          "Led the team by planning and delegating work and aligning the project with its stack requirements.",
+        ],
+        groups: [{ label: "Tech", items: ["Next.js", "NextAuth", "Zod", "Prisma", "MySQL", "Docker"] }],
+        links: [],
+      },
+      {
+        company: "TEDxLNMIIT",
+        role: "Front End Engineer",
+        period: "Sep 2025 - Jan 2026",
+        summary: "Developed the official event website with a responsive UI and GSAP and Three.js animations.",
+        bullets: [
+          "Matched Figma designs closely by implementing pixel-accurate, consistent components.",
+          "Boosted page speed, SEO and crawlability by using Astro's static pre-rendering and minimal JavaScript output.",
+        ],
+        groups: [{ label: "Tech", items: ["Astro", "GSAP", "Three.js", "Figma"] }],
+        links: [],
+      },
+    ] as Entry[],
+  },
+
+  projects: {
+    heading: "Projects",
+    items: [
+      {
+        name: "Fleck",
+        description: "Live streaming where viewers on the same network share video segments peer-to-peer, cutting server bandwidth by 82% with 16 simulated viewers.",
+        bullets: [
+          "Stall-free simulated playback with screens within 30 ms, by syncing viewers to one clock with server fallback.",
+          "Tested on real devices across 3 networks: one phone got 81% of its video from peers, hash-checked by SHA-256.",
+        ],
+        tags: ["Next.js", "React", "hls.js", "WebRTC", "Node.js", "WebSockets", "Go", "FFmpeg", "Cloudflare Tunnel"],
+        stats: [
+          { label: "Server only", value: "19.2 Mb/s", share: 1 },
+          { label: "With Fleck", value: "3.5 Mb/s", share: 3.5 / 19.2 },
+        ],
+      },
+      {
+        name: "Wallet",
+        status: "live",
+        description: "A full-stack wallet that replicates core fintech workflows: on-ramp, off-ramp and P2P transfers.",
+        bullets: [
+          "Webhook-based architecture keeps transaction states reliable across asynchronous payment events.",
+          "Balance management and transaction validation protect data integrity in fund transfers.",
+        ],
+        tags: ["React", "Express", "Node.js", "Tailwind CSS"],
+        href: "https://priyanshi-jain-wallet.vercel.app/",
+        image: "/projects/wallet.webp",
+      },
+      {
+        name: "PebbleLog",
+        status: "live",
+        description: "A desktop to-do widget that sends your tasks straight to your AI agent. Built and sold.",
+        tags: ["Desktop widget", "AI agents"],
+        href: "https://priyanshiijainn.github.io/pebblelog/",
+        image: "/projects/pebblelog.webp",
+      },
+      {
+        name: "Crimps",
+        status: "live",
+        description: "A Chrome extension that saves key lines from AI chats, web pages and PDFs for later.",
+        tags: ["Chrome extension"],
+        href: "https://chromewebstore.google.com/detail/fdmpkamjbcmnngiinacfgpamkcepfejn",
+        linkLabel: "Chrome Web Store",
+        image: "/projects/crimps.webp",
+        imageAlign: "left",
+      },
+      {
+        // The game's site now says "Christmas Showdown is closed.", so there is no link. Reopened? Set status "live" and href.
+        name: "Christmas Showdown",
+        status: "ended",
+        description: "A browser-based 5v5 multiplayer 3D snowball game.",
+        tags: ["Multiplayer", "3D", "Browser game"],
+        stats: [
+          { label: "Visitors", value: "500+" },
+          { label: "Teams", value: "5v5" },
+        ],
+      },
+    ] as Project[],
+    liveLabel: "Live",
+    statusLabels: { live: "LIVE", building: "BUILDING", ended: "ENDED" },
+    seeAll: { label: "See more on GitHub →", href: "https://github.com/priyanshiijainn" } as Link | undefined,
+  },
+
+  skills: {
+    heading: "Skills",
+    groups: [
+      { label: "Languages", items: ["C", "C++", "Python", "JavaScript", "TypeScript"] },
+      { label: "Frontend", items: ["React", "Next.js", "Astro", "Tailwind CSS", "Redux Toolkit", "GSAP", "Three.js"] },
+      {
+        label: "Backend",
+        items: ["Node.js", "Express", "Prisma", "PostgreSQL", "MySQL", "MongoDB", "Redis", "Supabase", "NextAuth", "JWT"],
+      },
+      { label: "Tools", items: ["Git", "GitHub", "Docker", "Postman", "CI/CD", "Vercel", "Figma", "n8n"] },
+      { label: "Soft skills", items: ["Leadership", "Team Coordination", "Communication", "Problem Solving"] },
+    ],
+  },
+
+  achievements: {
+    heading: "Achievements",
+    facts: [
+      [{ label: "Codeforces", href: "https://codeforces.com/profile/shamrocks" }, " rating of ", { u: "1025" }, "."],
+      ["Built and sold ", { label: "PebbleLog", href: "https://priyanshiijainn.github.io/pebblelog/", image: "/projects/pebblelog.webp" }, "."],
+      ["Launched Christmas Showdown, a multiplayer game with ", { u: "500+ visitors" }, "."],
+    ] as Rich[],
+  },
+
+  volunteering: {
+    heading: "Volunteering",
+    items: [
+      {
+        company: "BloodConnect",
+        role: "Camp Executive",
+        bullets: [
+          "Organized blood donation camps by coordinating with blood banks, hospitals, donors and organizers.",
+          "Trained and guided a team of 15 volunteers, taking on operational responsibility in real-world settings.",
+        ],
+        groups: [],
+        links: [],
+      },
+    ] as Entry[],
+  },
+
+  cta: {
+    lead: "If you are still here,",
+    strong: "book a free call.",
+    button: "Book a free call",
+  },
+
   footer: {
-    tagline: "TODO: a short, bold tagline.",
-    quickLinksLabel: "/Quick links",
-    contactLabel: "/Contact",
-    wordmark: "PRIYANSHI",
-    copyright: `© ${new Date().getFullYear()} Priyanshi Jain`,
-    backToTop: "Back to top",
+    credit: "Designed and developed by",
+    line: `© ${new Date().getFullYear()}. Built in the open.`,
+  },
+
+  sheet: {
+    title: "Book a free call",
+    loading: "Loading calendar…",
+    open: "Open booking page ↗",
+    close: "Close",
   },
 } as const;
 

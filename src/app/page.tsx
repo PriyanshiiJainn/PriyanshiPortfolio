@@ -1,28 +1,26 @@
-import { site } from "@/content/site";
 import { Hero } from "@/components/sections/Hero";
-import { Bio } from "@/components/sections/Bio";
-import { PhotoScroll } from "@/components/sections/PhotoScroll";
-import { Tagline } from "@/components/sections/Tagline";
-import { Services } from "@/components/sections/Services";
-import { RevealText } from "@/components/ui/RevealText";
-
-// Sections 1–4 are real (Phase 3). Works and Contact are stubs until Phase 4.
-const stubs = site.nav.links.filter((l) => ["/#work-section", "/#contact"].includes(l.href));
+import { About, Achievements } from "@/components/sections/About";
+import { Connect } from "@/components/sections/Connect";
+import { Experience, Volunteering } from "@/components/sections/Experience";
+import { Projects } from "@/components/sections/Projects";
+import { Skills } from "@/components/sections/Skills";
+import { Closing } from "@/components/sections/Closing";
+import { BookingProvider } from "@/components/ui/Booking";
 
 export default function Home() {
   return (
-    <main>
-      <PhotoScroll>
+    <BookingProvider>
+      <main className="mx-auto max-w-[860px] border border-line bg-surface">
         <Hero />
-        <Bio />
-      </PhotoScroll>
-      <Tagline />
-      <Services />
-      {stubs.map((link) => (
-        <section key={link.href} id={link.href.split("#")[1]} className="mx-auto min-h-[70vh] max-w-site px-5 pt-[120px]">
-          <RevealText text={link.label} className="text-[46px] leading-none font-semibold tracking-tight" />
-        </section>
-      ))}
-    </main>
+        <About />
+        <Connect />
+        <Experience />
+        <Projects />
+        <Skills />
+        <Achievements />
+        <Volunteering />
+        <Closing />
+      </main>
+    </BookingProvider>
   );
 }

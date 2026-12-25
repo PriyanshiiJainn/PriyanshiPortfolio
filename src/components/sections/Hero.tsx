@@ -1,33 +1,44 @@
+import Image from "next/image";
 import { site } from "@/content/site";
-import { RevealText } from "@/components/ui/RevealText";
-import { Reveal } from "@/components/ui/Reveal";
-import { Bolt, Sparkle } from "./HeroIcons";
+import { Dock } from "@/components/ui/Dock";
+import { DotField } from "@/components/ui/DotField";
+import { Typewriter } from "@/components/ui/Typewriter";
+import { Pill } from "@/components/ui/Pill";
+import { BookButton } from "@/components/ui/Booking";
 
-const title = "block text-[clamp(44px,13vw,190px)] leading-[0.9] font-extrabold tracking-tight uppercase";
-
-/** Full-screen hero: giant two-line role, floating icons, year + "creating since" along the bottom. */
 export function Hero() {
-  const [line1, line2] = site.role;
-
   return (
-    <section id="hero-section" className="relative h-svh">
-      <div className="mx-auto flex h-full max-w-site flex-col px-5">
-        <div className="relative flex flex-1 items-center justify-center">
-          <h1 className="text-center" aria-label={site.role.join(" ")}>
-            <RevealText as="span" text={line1} className={title} />
-            <RevealText as="span" text={line2} className={title} delay={0.15} />
-          </h1>
+    <section id="hero">
+      <div className="relative h-[230px] overflow-hidden bg-[#222]">
+        {site.banner ? (
+          <Image src={site.banner} alt="" fill priority sizes="860px" className="object-cover object-[50%_42%] grayscale contrast-[1.08]" />
+        ) : (
+          <DotField />
+        )}
+        <Dock />
+      </div>
 
-          <Sparkle className="animate-float absolute top-[22%] left-[2%] w-12 drop-shadow-[0_12px_18px_rgb(0_0_0/0.25)] md:w-20 lg:left-[4%]" />
-          <Bolt
-            className="animate-float absolute right-[3%] bottom-[24%] w-9 drop-shadow-[0_12px_18px_rgb(0_0_0/0.25)] [--r:12deg] [animation-delay:-3s] md:w-14 lg:right-[5%]"
+      <div className="flex items-start gap-[18px] px-4 py-[18px] md:px-6 md:py-5">
+        <div className="size-[92px] shrink-0 rounded-[14px] border border-line-3 bg-surface p-1">
+          <Image
+            src={site.photo.src}
+            alt={site.photo.alt}
+            width={168}
+            height={168}
+            priority
+            className="size-full rounded-[10px] object-cover"
           />
         </div>
-
-        <Reveal delay={0.4} className="flex items-end justify-between pb-5">
-          <p className="text-[32px] leading-none font-semibold tracking-tight md:text-[46px]">{site.hero.year}</p>
-          <p className="text-base uppercase md:text-lg">{site.hero.creatingSince}</p>
-        </Reveal>
+        <div className="min-w-0">
+          <h1 className="text-[28px] leading-[1.15] font-medium tracking-[-0.02em]">{site.name}</h1>
+          <p className="mt-[3px] mb-3 flex h-[26px] items-center text-[16px] whitespace-nowrap text-mut">
+            <Typewriter words={site.roles} />
+          </p>
+          <div className="flex flex-wrap gap-2">
+            <BookButton label={site.hero.bookLabel} />
+            <Pill label={site.hero.emailLabel} icon="mail" href={`mailto:${site.email}`} />
+          </div>
+        </div>
       </div>
     </section>
   );

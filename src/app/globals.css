@@ -1,69 +1,128 @@
 @import "tailwindcss";
 
-/* Design tokens: values captured from the reference in Phase 0 (see CLAUDE.md). */
+/* Design tokens captured from rakshity.me (see CLAUDE.md). */
 @theme {
-  --color-bg: #faf7f3;
-  --color-ink: #111111;
-  --color-ink-muted: rgb(17 17 17 / 0.5);
-  --color-line: rgb(0 0 0 / 0.1);
-  --color-on-dark: #faf7f3;
-  --color-on-dark-line: rgb(250 247 243 / 0.1);
+  --color-page: #ffffff;
+  --color-pattern: #efefef;
+  --color-surface: #ffffff;
+  --color-surface-2: #fafafa;
+  --color-surface-3: #f4f4f5;
+  --color-ink: #0a0a0a;
+  --color-ink-hover: #262626;
+  --color-mut: #737373;
+  --color-mut-2: #2f2f34;
+  --color-mut-3: #3d3d42;
+  --color-mut-4: #8a8a92;
+  --color-mut-5: #6b6b72;
+  --color-line: #e7e7e7;
+  --color-line-2: #e4e4e7;
+  --color-line-3: #e0e0e4;
+  --color-line-hover: #c9c9ce;
+  --color-nav-off: #7a7a80;
+  --color-shot: #eef1f8;
+  --color-live: #2da44e;
 
   --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  --breakpoint-md: 810px;
-  --breakpoint-lg: 1280px;
+  --breakpoint-md: 721px;
 
-  --container-site: 1220px; /* 1180px content + 2 × 20px side padding */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 
-  --radius-card: 20px;
-  --radius-form: 16px;
-  --radius-input: 12px;
-
-  --tracking-tight: -0.02em;
-  --tracking-snug: -0.04em;
+  --animate-blink: blink 1s step-end infinite;
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
 }
 
 @layer base {
   html {
-    background: var(--color-bg);
     color: var(--color-ink);
+    /* Diagonal hatch behind the framed column. */
+    background:
+      repeating-linear-gradient(135deg, var(--color-pattern) 0 1px, transparent 1px 8px),
+      var(--color-page);
   }
   body {
     font-family: var(--font-sans);
-    letter-spacing: var(--tracking-snug);
+    font-size: 14px;
+    line-height: 1.55;
     -webkit-font-smoothing: antialiased;
     overflow-x: clip;
   }
 }
 
-/* Lenis recommended styles */
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-.lenis:not(.lenis-autoToggle).lenis-stopped {
-  overflow: clip;
-}
-.lenis [data-lenis-prevent] {
-  overscroll-behavior: contain;
+/* Section title bar: thin rule above and below. */
+@utility section-title {
+  border-block: 1px solid var(--color-line);
+  padding: 14px 26px;
+  font-size: 21px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+/* Small uppercase mono label. */
+@utility mono-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-mut-4);
+}
+
+/* Chip hover: lift, shine sweep. */
+@utility chip-hover {
+  position: relative;
+  overflow: hidden;
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      transform 0.42s var(--ease-spring),
+      box-shadow 0.3s,
+      border-color 0.25s;
+    &::after {
+      content: "";
+      pointer-events: none;
+      position: absolute;
+      top: 0;
+      left: -70%;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(100deg, transparent, rgb(0 0 0 / 0.07), transparent);
+      transform: skew(-22deg);
+      transition: left 0.65s var(--ease-out-soft);
+    }
+    &:hover {
+      border-color: var(--color-line-hover);
+      transform: translateY(-3px) scale(1.04);
+      box-shadow: 0 10px 18px -10px rgb(0 0 0 / 0.35);
+    }
+    &:hover::after {
+      left: 130%;
+    }
   }
 }
 
-/* Gentle float for decorative hero icons (disabled by the reduced-motion rule above). */
-@keyframes float {
-  0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
-  50% { transform: translateY(-14px) rotate(calc(var(--r, 0deg) + 6deg)); }
+/* Dot grid placeholder for missing images. */
+@utility dots {
+  background-image: radial-gradient(rgb(0 0 0 / 0.12) 1px, transparent 1px);
+  background-size: 12px 12px;
 }
-.animate-float {
-  animation: float 6s ease-in-out infinite;
+
+/* Experience chips pop in one by one when a row opens. */
+@media (prefers-reduced-motion: no-preference) {
+  .is-open .exp-pop {
+    animation: pop 0.55s var(--ease-spring) backwards;
+    animation-delay: calc(var(--n, 0) * 38ms + 0.14s);
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.82);
+  }
 }
