@@ -14,7 +14,7 @@ Left out of the reference on purpose: GitHub Activity graph, globe section, dark
 | Font | Poppins via `next/font/google` (Priyanshi's choice; the reference uses system-ui/Geist) |
 | Content | `src/content/site.ts` |
 | Booking | `site.bookingUrl` (Cal.com/Calendly) shown in an iframe sheet; empty → button opens email |
-| Deploy | Vercel |
+| Deploy | Firebase Hosting, free Spark plan: `npm run build` writes `out/`, then `npx firebase-tools deploy --only hosting`. Images are not resized at build, so keep `public/` images about 2-3x their display size |
 
 ## Guardrails
 1. **Match the layout and feel, not the assets.** All text, names, projects and images are Priyanshi's. No copied images or copy from rakshity.me.

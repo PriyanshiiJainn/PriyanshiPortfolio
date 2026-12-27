@@ -10,7 +10,7 @@
     {
       "name": "prod",
       "runtimeExecutable": "npx",
-      "runtimeArgs": ["next", "start", "-p", "3005"],
+      "runtimeArgs": ["-y", "firebase-tools", "emulators:start", "--only", "hosting", "--project", "demo-portfolio"],
       "port": 3005
     }
   ]
