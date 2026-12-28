@@ -6,18 +6,19 @@ export function Skills() {
   return (
     <section id="skills">
       <SectionTitle>{site.skills.heading}</SectionTitle>
-      <div className="flex flex-col gap-5">
-        {site.skills.groups.map((g) => (
-          <div key={g.label} className="grid gap-2 md:grid-cols-[130px_1fr]">
-            <h3 className="text-[14px] text-mut md:pt-1">{g.label}</h3>
-            <div className="flex flex-wrap gap-2">
-              {g.items.map((s) => (
-                <Chip key={s} label={s} icon={skillIcon(s)} />
-              ))}
-            </div>
+      {site.skills.groups.map((g) => (
+        <div
+          key={g.label}
+          className="grid grid-cols-1 items-start border-b border-line px-4 py-3.5 last:border-b-0 md:grid-cols-[150px_1fr] md:px-6 md:py-[15px]"
+        >
+          <span className="pb-1 font-mono text-[11px] tracking-[0.07em] text-mut uppercase md:pt-[9px] md:pb-0">{g.label}</span>
+          <div className="flex flex-wrap">
+            {g.items.map((s) => (
+              <Chip key={s} label={s} icon={skillIcon(s)} />
+            ))}
           </div>
-        ))}
-      </div>
+        </div>
+      ))}
     </section>
   );
 }

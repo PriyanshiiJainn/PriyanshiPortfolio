@@ -23,6 +23,9 @@ export type Entry = {
   links: Link[];
 };
 
+/** A number shown in place of a screenshot. `share` (0 to 1) draws a bar. */
+export type Stat = { label: string; value: string; share?: number };
+
 export type Project = {
   name: string;
   status?: "live" | "building" | "ended";
@@ -33,8 +36,8 @@ export type Project = {
   linkLabel?: string;
   image?: string;
   imageAlign?: "left"; // keep the left edge visible when the screenshot is cropped
-  imageRatio?: number; // width / height, 16:9 when not set
-  featured?: boolean; // full-width card
+  imageRatio?: number; // width / height; set it to show a wide image uncropped
+  stats?: Stat[];
 };
 
 export const site = {
@@ -46,44 +49,29 @@ export const site = {
   bookingUrl: "https://cal.com/priyanshi-jain",
   bookingSubject: "Book a call",
   photo: { src: "/pfp.jpg", alt: "Priyanshi Jain" },
+  // Wide image at the top of the page (shown in grayscale). Leave undefined for a dotted placeholder.
+  banner: undefined as string | undefined, // TODO e.g. "/banner.jpg"
   seo: {
     title: "Priyanshi Jain | AI Full Stack Developer",
     description:
       "Priyanshi Jain is an AI full stack developer building web apps, realtime systems and AI tools with Next.js, Node.js and PostgreSQL.",
   },
 
-  header: {
-    wordmark: "priyanshi.",
-    action: { label: "Resume", href: "/resume.pdf" } as Link,
-  },
-
-  // Same order as the sections on the page.
   nav: [
     { label: "Home", href: "#hero" },
     { label: "Experience", href: "#experience" },
-    { label: "Projects", href: "#projects" },
-    { label: "Skills", href: "#skills" },
     { label: "Connect", href: "#connect" },
+    { label: "Skills", href: "#skills" },
+    { label: "Projects", href: "#projects" },
   ] as Link[],
-  themeToggleLabel: "Switch between light and dark mode",
 
   hero: {
-    eyebrow: "Building for the web",
     bookLabel: "Book a call",
-    emailLabel: "Send email",
-    pauseLabel: "Pause animation",
-    playLabel: "Play animation",
-    // `icon` is a name from ui/lineIcon.tsx.
-    topics: [
-      { label: "Full stack", icon: "code" },
-      { label: "AI", icon: "spark" },
-      { label: "Realtime", icon: "bolt" },
-      { label: "Games", icon: "gamepad" },
-    ],
-    headline: "I build web apps, AI tools and multiplayer games, and take them all the way to launch.",
+    emailLabel: "Send an email",
   },
 
   about: {
+    heading: "About",
     facts: [
       [
         { u: "AI Full Stack Developer" },
@@ -182,7 +170,6 @@ export const site = {
         tags: ["Next.js", "React", "hls.js", "WebRTC", "Node.js", "WebSockets", "Go", "FFmpeg", "Cloudflare Tunnel"],
         image: "/projects/fleck-stats.webp",
         imageRatio: 1879 / 876,
-        featured: true,
       },
       {
         name: "Wallet",
@@ -222,6 +209,7 @@ export const site = {
         href: "https://christmas-showdown.pages.dev/",
         linkLabel: "Play",
         image: "/projects/christmas-showdown.webp",
+        imageRatio: 16 / 9,
       },
     ] as Project[],
     liveLabel: "Live",

@@ -1,51 +1,45 @@
 import Image from "next/image";
 import { site } from "@/content/site";
+import { Dock } from "@/components/ui/Dock";
+import { DotField } from "@/components/ui/DotField";
+import { Typewriter } from "@/components/ui/Typewriter";
 import { Pill } from "@/components/ui/Pill";
 import { BookButton } from "@/components/ui/Booking";
-import { LineIcon } from "@/components/ui/lineIcon";
-import { RoleLine } from "@/components/ui/RoleLine";
 
 export function Hero() {
   return (
-    <section id="hero" className="pt-14 md:pt-20">
-      <div className="relative rounded-xl border border-line bg-surface-2 px-5 py-8 md:px-7 md:py-9">
-        {/* Paper corners */}
-        <span className="absolute -top-4 left-4 -rotate-12 bg-page p-1.5">
-          <LineIcon name="spark" className="size-6" />
-        </span>
-        <span className="absolute right-4 -bottom-4 rotate-12 bg-page p-1.5">
-          <LineIcon name="gamepad" className="size-6" />
-        </span>
+    <section id="hero">
+      <div className="relative h-[230px] overflow-hidden bg-[#222]">
+        {site.banner ? (
+          <Image src={site.banner} alt="" fill priority sizes="860px" className="object-cover object-[50%_42%] grayscale contrast-[1.08]" />
+        ) : (
+          <DotField />
+        )}
+        <Dock />
+      </div>
 
-        <div className="flex flex-col gap-5 md:flex-row md:gap-6">
+      <div className="flex items-start gap-[18px] px-4 py-[18px] md:px-6 md:py-5">
+        <div className="size-[92px] shrink-0 rounded-[14px] border border-line-3 bg-surface p-1">
           <Image
             src={site.photo.src}
             alt={site.photo.alt}
-            width={184}
-            height={184}
+            width={168}
+            height={168}
             priority
-            className="size-[88px] shrink-0 rounded-[20px] border-4 border-surface object-cover"
+            className="size-full rounded-[10px] object-cover"
           />
-          <div className="min-w-0 flex-1">
-            <p className="eyebrow">{site.hero.eyebrow}</p>
-            <h1 className="mt-2 mb-1.5 text-[32px] leading-tight font-medium tracking-[-0.035em]">{site.name}</h1>
-            <RoleLine />
-            <div className="mt-4 flex flex-wrap gap-2.5">
-              <BookButton label={site.hero.bookLabel} />
-              <Pill label={site.hero.emailLabel} icon="mail" href={`mailto:${site.email}`} outline />
-            </div>
+        </div>
+        <div className="min-w-0">
+          <h1 className="text-[28px] leading-[1.15] font-medium tracking-[-0.02em]">{site.name}</h1>
+          <p className="mt-[3px] mb-3 flex h-[26px] items-center text-[16px] whitespace-nowrap text-mut">
+            <Typewriter words={site.roles} />
+          </p>
+          <div className="flex flex-wrap gap-2">
+            <BookButton label={site.hero.bookLabel} />
+            <Pill label={site.hero.emailLabel} icon="mail" href={`mailto:${site.email}`} />
           </div>
         </div>
       </div>
-
-      <ul className="mt-8 flex flex-wrap gap-2.5">
-        {site.hero.topics.map((t) => (
-          <li key={t.label} className="flex items-center gap-2 rounded-full bg-surface-2 px-3 py-1 text-[14px] font-medium">
-            <LineIcon name={t.icon} className="size-4" />
-            {t.label}
-          </li>
-        ))}
-      </ul>
     </section>
   );
 }

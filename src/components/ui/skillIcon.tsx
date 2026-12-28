@@ -41,14 +41,11 @@ const lines: Record<string, string[]> = {
   "Problem Solving": ["M9 18h6","M10 21h4","M9 15c0-1.5-3-3-3-6.5a6 6 0 0 1 12 0c0 3.5-3 5-3 6.5z"],
 };
 
-// Marks that would vanish on the dark theme; they switch to the text colour there.
-const nearBlack = new Set(["#000000", "#0A0A0A", "#181717", "#2D3748"]);
-
 export function skillIcon(name: string) {
   const brand = brands[name];
   if (brand) {
     return (
-      <svg aria-hidden viewBox="0 0 24 24" fill={brand.color} className={`size-[15px] shrink-0 ${nearBlack.has(brand.color) ? "dark:fill-ink" : ""}`}>
+      <svg aria-hidden viewBox="0 0 24 24" fill={brand.color} className="size-[15px] shrink-0">
         <path d={brand.path} />
       </svg>
     );

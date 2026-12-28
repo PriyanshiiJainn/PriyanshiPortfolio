@@ -11,14 +11,14 @@ const HOLD_MS = 1600;
  * Types each word, holds, deletes it, moves to the next, with a blinking cursor.
  * Screen readers get the full list once; reduced motion shows the first word still.
  */
-export function Typewriter({ words, paused = false, className = "" }: { words: readonly string[]; paused?: boolean; className?: string }) {
+export function Typewriter({ words, className = "" }: { words: readonly string[]; className?: string }) {
   const reduce = useReducedMotion();
   const [index, setIndex] = useState(0);
   const [text, setText] = useState("");
   const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
-    if (reduce || paused) return;
+    if (reduce) return;
     const word = words[index % words.length];
     let delay = deleting ? DELETE_MS : TYPE_MS;
     if (!deleting && text === word) delay = HOLD_MS;
@@ -31,7 +31,7 @@ export function Typewriter({ words, paused = false, className = "" }: { words: r
       } else setText(word.slice(0, text.length + (deleting ? -1 : 1)));
     }, delay);
     return () => clearTimeout(t);
-  }, [text, deleting, index, words, reduce, paused]);
+  }, [text, deleting, index, words, reduce]);
 
   return (
     <span className={className}>

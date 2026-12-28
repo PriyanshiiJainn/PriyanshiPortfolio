@@ -1,52 +1,55 @@
 # Priyanshi Jain — Portfolio
 
-Personal portfolio with Priyanshi Jain's own name and content. Layout restyled 2026-12-29 after a screenshot Priyanshi shared (Aanya Kumari's portfolio): narrow column, tab nav, soft grey hero card. It replaced the rakshity.me-style layout (last commit with it: `457b99b`); the older Framer-style version is on branch `backup/framer-hybrid`. Photo: `public/pfp.jpg` (old one: `public/priyanshi.jpg`, unused).
+Rebuild of the layout of https://rakshity.me with Priyanshi Jain's own name and content (rebuilt from scratch 2026-12-17; the earlier Framer-style version is saved on branch `backup/framer-hybrid`). Photo: `public/pfp.jpg` (old one: `public/priyanshi.jpg`, unused).
 
 ## Status
-Single page, in order: Header (wordmark, Resume, sticky tab nav, theme toggle), Hero card + topic chips, About (headline + bio), Experience (accordion), Projects, Skills, Achievements, Volunteering, Connect, closing CTA + footer, "Book a call" bottom sheet. Content comes from the resume (`public/resume.pdf`, added 2026-12-26). Location and college info are left off the page on purpose (Priyanshi, 2026-12-26).
+Single page done: Hero (banner + floating dock nav + profile), About, Connect, Experience (accordion), Projects, Skills, Achievements, Volunteering, closing CTA + footer, "Book a call" bottom sheet. Content comes from the resume (`public/resume.pdf`, added 2026-12-26). Location and college info are left off the page on purpose (Priyanshi, 2026-12-26).
+Left out of the reference on purpose: GitHub Activity graph, globe section, dark-mode and sound toggles, custom cursor/banner canvas effect. Add later only if Priyanshi wants them.
 
 ## Tech stack
 | Layer | Choice |
 |---|---|
 | Framework | Next.js 16 (App Router) + TypeScript, static |
 | Styling | Tailwind CSS v4, tokens in `@theme` in `src/app/globals.css` |
-| Font | Inter via `next/font/google` (Priyanshi's choice, 2026-12-29) |
+| Font | Poppins via `next/font/google` (Priyanshi's choice; the reference uses system-ui/Geist) |
 | Content | `src/content/site.ts` |
 | Booking | `site.bookingUrl` (Cal.com/Calendly) shown in an iframe sheet; empty → button opens email |
 | Deploy | Firebase Hosting, free Spark plan: `npm run build` writes `out/`, then `npx firebase-tools deploy --only hosting`. Images are not resized at build, so keep `public/` images about 2-3x their display size |
 
 ## Guardrails
-1. **Match the layout and feel, not the assets.** All text, names, projects and images are Priyanshi's. No copied images, icons or copy from the reference.
-2. **Inter only**, via `--font-sans`.
+1. **Match the layout and feel, not the assets.** All text, names, projects and images are Priyanshi's. No copied images or copy from rakshity.me.
+2. **Poppins only**, via `--font-sans`.
 3. **All content lives in `src/content/site.ts`.** Components never hard-code copy.
-4. **Mobile-first.** No horizontal scroll; check at 375px, 768px, 1440px. Breakpoint `md` = 721px.
+4. **Mobile-first.** No horizontal scroll; check at 375px, 768px, 1440px. Breakpoint `md` = 721px (reference switches at 720px).
 5. **Respect `prefers-reduced-motion`.**
 6. **Performance:** `next/image`, Lighthouse 95+.
 7. **Minimal token use:** no subagents; verify with `npm run build` + a quick visual check; edit section by section.
 8. **No fabricated testimonials or stats.**
 
-## Layout
-- Column: `max-w-[680px]`, plain page background, 20px side padding. Base text 15px / 1.6, bio 16px / 1.7.
-- Header: wordmark 26px/600 and Resume button; sticky nav row below, active tab underlined, round theme toggle at the right.
-- Hero card: `surface-2`, 1px `line` border, radius 12; 88px avatar, uppercase eyebrow, name 32px/500, typewriter role with pause button, solid + outline buttons; a tilted line icon on two corners. Topic chips under it.
-- Section title: 22px/500, no rules; 64px between sections. Cards share the hero card's fill, border and radius.
-- Buttons (`Pill`): solid or `outline`, 42px (36px `small`), radius 8, rolling-letter hover.
-- Projects: featured project full width, the rest in two columns; image on top, text below.
-- Theme toggle: moon and sun with small faces, one full spin per click.
+## Layout (from rakshity.me, captured at 1440px)
+- Page: white with a 135° hatch (`#efefef` 1px lines every 8px); body padding 28px 12px (12px 6px mobile).
+- Column: `max-w-[860px]`, 1px `#e7e7e7` border, white fill. Base text 14px / 1.55.
+- Section title: 21px / 400, padding 14px 26px, rule above and below.
+- Hero: 230px dark banner (`#222`, grayscale image or dot grid) with the dock floating 18px from the top; profile row: 92px avatar card (radius 14, pad 4), name 28px/500, typewriter roles 16px muted, two pills.
+- Dock: white pill, 38px avatar, links 112×40 (80 mobile), glass lens slides to the section in view.
+- Pills: `#0a0a0a`, radius 8, height 34 (42 big), 12px/500, rolling-letter hover.
+- About: disc list 14.5px / 1.75, underlined terms; project names show a hover preview card (desktop).
+- Experience: 40px initial badge, company 16px/500, mono dates 11.5px, role · location 13.5px muted; chevron toggles a panel with paragraph, bullets, mono labels, chips (pop-in) and link chips.
+- Projects: rows, image (214px framed "window" on a dotted card) and text side by side, side alternating; status dot (LIVE green / BUILDING ring), tags, "Live" pill.
+- Skills: 150px mono uppercase label + chips per row, each with a coloured icon from `ui/skillIcon.tsx` (Simple Icons paths, keyed by skill name).
+- Closing: centred 22px line with bold end, big "Book a free call" pill; footer credit 13px.
 
 ## Colors
-`ink #171717`, `mut #666666`, `mut-2 #2f2f34`, `mut-3 #3d3d42`, `mut-4 #8a8a92`, `line #dedede`, `line-2 #e4e4e7`, `surface-2 #f5f5f5`, `surface-3 #ececec`, `live #2da44e`.
-
-Dark theme (added 2026-12-29): `html[data-theme="dark"]` in `globals.css` overrides the same tokens; light is always the default and the choice is saved in `localStorage`. Use tokens, not fixed colours (text on `bg-ink` is `text-surface`); `dark:` works for one-offs.
+`ink #0a0a0a`, `mut #737373`, `mut-2 #2f2f34`, `mut-3 #3d3d42`, `mut-4 #8a8a92`, `line #e7e7e7`, `line-2 #e4e4e7`, `surface-2 #fafafa`, `surface-3 #f4f4f5`, `shot #eef1f8`, `live #2da44e`.
 
 ## Files
 ```
 src/app/            layout.tsx, page.tsx, globals.css
 src/components/
-  sections/         Header, Hero, About, Connect, Experience, Projects, Skills, Closing
-  ui/               ThemeToggle, RoleLine, lineIcon, skillIcon, Pill, Chip (+LinkChip, SectionTitle), Booking (provider, sheet, BookButton), Typewriter, RollingText
+  sections/         Hero, About, Connect, Experience, Projects, Skills, Closing
+  ui/               Dock, Pill, Chip (+LinkChip, SectionTitle), Booking (provider, sheet, BookButton), Typewriter, RollingText
 src/content/site.ts
 ```
 
 ## Content still needed
-A link for Fleck.
+Banner image, a link for Fleck.
