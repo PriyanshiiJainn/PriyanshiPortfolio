@@ -1,3 +1,4 @@
+import { Header } from "@/components/sections/Header";
 import { Hero } from "@/components/sections/Hero";
 import { About, Achievements } from "@/components/sections/About";
 import { Connect } from "@/components/sections/Connect";
@@ -10,17 +11,22 @@ import { BookingProvider } from "@/components/ui/Booking";
 export default function Home() {
   return (
     <BookingProvider>
-      <main className="mx-auto max-w-[860px] border border-line bg-surface">
-        <Hero />
-        <About />
-        <Connect />
-        <Experience />
-        <Projects />
-        <Skills />
-        <Achievements />
-        <Volunteering />
-        <Closing />
-      </main>
+      <div className="mx-auto max-w-[680px]">
+        <Header />
+        <main>
+          <Hero />
+          <About />
+          <div className="mt-16 flex flex-col gap-16">
+            <Experience />
+            <Projects />
+            <Skills />
+            <Achievements />
+            <Volunteering />
+            <Connect />
+            <Closing />
+          </div>
+        </main>
+      </div>
     </BookingProvider>
   );
 }

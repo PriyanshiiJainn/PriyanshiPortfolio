@@ -1,29 +1,29 @@
 @import "tailwindcss";
 
-/* Design tokens captured from rakshity.me (see CLAUDE.md). */
+/* `dark:` follows the header toggle, not the system setting. White is the default. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Design tokens (see CLAUDE.md). */
 @theme {
   --color-page: #ffffff;
-  --color-pattern: #efefef;
   --color-surface: #ffffff;
-  --color-surface-2: #fafafa;
-  --color-surface-3: #f4f4f5;
-  --color-ink: #0a0a0a;
-  --color-ink-hover: #262626;
-  --color-mut: #737373;
+  --color-surface-2: #f5f5f5;
+  --color-surface-3: #ececec;
+  --color-ink: #171717;
+  --color-ink-hover: #333333;
+  --color-mut: #666666;
   --color-mut-2: #2f2f34;
   --color-mut-3: #3d3d42;
   --color-mut-4: #8a8a92;
   --color-mut-5: #6b6b72;
-  --color-line: #e7e7e7;
+  --color-line: #dedede;
   --color-line-2: #e4e4e7;
   --color-line-3: #e0e0e4;
   --color-line-hover: #c9c9ce;
-  --color-nav-off: #7a7a80;
-  --color-shot: #eef1f8;
   --color-live: #2da44e;
+  --color-shine: rgb(0 0 0 / 0.07);
 
-  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 
   --breakpoint-md: 721px;
 
@@ -39,40 +39,48 @@
 }
 
 @layer base {
+  /* Dark theme: same tokens, new values. */
+  html[data-theme="dark"] {
+    color-scheme: dark;
+    --color-page: #0a0a0b;
+    --color-surface: #111113;
+    --color-surface-2: #18181b;
+    --color-surface-3: #222226;
+    --color-ink: #f4f4f5;
+    --color-ink-hover: #d4d4d8;
+    --color-mut: #a1a1aa;
+    --color-mut-2: #d4d4d8;
+    --color-mut-3: #c4c4ca;
+    --color-mut-4: #8a8a92;
+    --color-mut-5: #a1a1aa;
+    --color-line: #27272a;
+    --color-line-2: #2e2e33;
+    --color-line-3: #323238;
+    --color-line-hover: #52525b;
+    --color-live: #3fb950;
+    --color-shine: rgb(255 255 255 / 0.09);
+  }
   html {
     color: var(--color-ink);
-    /* Diagonal hatch behind the framed column. */
-    background:
-      repeating-linear-gradient(135deg, var(--color-pattern) 0 1px, transparent 1px 8px),
-      var(--color-page);
+    background: var(--color-page);
+    scroll-padding-top: 96px; /* clears the sticky nav */
   }
   body {
     font-family: var(--font-sans);
-    font-size: 14px;
-    line-height: 1.55;
+    font-size: 15px;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     overflow-x: clip;
   }
 }
 
-/* Section title bar: thin rule above and below. */
-@utility section-title {
-  border-block: 1px solid var(--color-line);
-  padding: 14px 26px;
-  font-size: 21px;
-  font-weight: 400;
-  line-height: 1.5;
-  letter-spacing: -0.01em;
-}
-
-/* Small uppercase mono label. */
-@utility mono-label {
-  font-family: var(--font-mono);
-  font-size: 10px;
+/* Small uppercase label. */
+@utility eyebrow {
+  font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--color-mut-4);
+  color: var(--color-mut);
 }
 
 /* Chip hover: lift, shine sweep. */
@@ -92,7 +100,7 @@
       left: -70%;
       width: 45%;
       height: 100%;
-      background: linear-gradient(100deg, transparent, rgb(0 0 0 / 0.07), transparent);
+      background: linear-gradient(100deg, transparent, var(--color-shine), transparent);
       transform: skew(-22deg);
       transition: left 0.65s var(--ease-out-soft);
     }
@@ -105,12 +113,6 @@
       left: 130%;
     }
   }
-}
-
-/* Dot grid placeholder for missing images. */
-@utility dots {
-  background-image: radial-gradient(rgb(0 0 0 / 0.12) 1px, transparent 1px);
-  background-size: 12px 12px;
 }
 
 /* Experience chips pop in one by one when a row opens. */
