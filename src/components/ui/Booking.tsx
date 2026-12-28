@@ -48,7 +48,7 @@ export function BookingProvider({ children }: { children: ReactNode }) {
               open ? "translate-y-0" : "translate-y-[104%]"
             }`}
           >
-            <div className="mx-auto mt-[9px] h-1 w-[38px] shrink-0 rounded-full bg-[#d9d9de]" />
+            <div className="mx-auto mt-[9px] h-1 w-[38px] shrink-0 rounded-full bg-line-hover" />
             <div className="flex shrink-0 items-center justify-between py-2.5 pr-[18px] pl-[22px]">
               <b className="text-[15px] font-medium">{site.sheet.title}</b>
               <button
@@ -60,11 +60,11 @@ export function BookingProvider({ children }: { children: ReactNode }) {
                 ✕
               </button>
             </div>
-            <div className="relative h-[min(560px,66vh)] border-t border-[#ececee]">
+            <div className="relative h-[min(560px,66vh)] border-t border-line">
               {!loaded && <div className="absolute inset-0 flex items-center justify-center text-[13px] text-mut-4">{site.sheet.loading}</div>}
               {open && <iframe src={url} title={site.sheet.title} onLoad={() => setLoaded(true)} className="absolute inset-0 size-full" />}
             </div>
-            <div className="shrink-0 border-t border-[#ececee] px-[18px] py-2.5 text-center text-[12px]">
+            <div className="shrink-0 border-t border-line px-[18px] py-2.5 text-center text-[12px]">
               <a href={url} target="_blank" rel="noreferrer" className="text-mut-5 hover:text-ink">
                 {site.sheet.open}
               </a>

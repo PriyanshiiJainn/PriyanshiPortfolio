@@ -34,7 +34,7 @@ function Row({ item, first }: { item: Entry; first: boolean }) {
             aria-expanded={open}
             aria-label={`${open ? "Collapse" : "Expand"} ${item.company}`}
             className={`flex size-[30px] shrink-0 items-center justify-center rounded-full border transition-colors duration-200 ${
-              open ? "border-ink bg-ink text-white" : "border-line-2 bg-surface text-mut-5 hover:bg-surface-3 hover:text-ink"
+              open ? "border-ink bg-ink text-surface" : "border-line-2 bg-surface text-mut-5 hover:bg-surface-3 hover:text-ink"
             }`}
           >
             <svg

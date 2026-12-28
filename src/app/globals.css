@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* `dark:` follows the dock toggle, not the system setting. White is the default. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 /* Design tokens captured from rakshity.me (see CLAUDE.md). */
 @theme {
   --color-page: #ffffff;
@@ -21,6 +24,8 @@
   --color-nav-off: #7a7a80;
   --color-shot: #eef1f8;
   --color-live: #2da44e;
+  --color-shine: rgb(0 0 0 / 0.07);
+  --color-dot: rgb(0 0 0 / 0.12);
 
   --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -39,6 +44,31 @@
 }
 
 @layer base {
+  /* Dark theme: same tokens, new values. */
+  html[data-theme="dark"] {
+    color-scheme: dark;
+    --color-page: #0a0a0b;
+    --color-pattern: #1b1b1e;
+    --color-surface: #111113;
+    --color-surface-2: #18181b;
+    --color-surface-3: #222226;
+    --color-ink: #f4f4f5;
+    --color-ink-hover: #d4d4d8;
+    --color-mut: #a1a1aa;
+    --color-mut-2: #d4d4d8;
+    --color-mut-3: #c4c4ca;
+    --color-mut-4: #8a8a92;
+    --color-mut-5: #a1a1aa;
+    --color-line: #27272a;
+    --color-line-2: #2e2e33;
+    --color-line-3: #323238;
+    --color-line-hover: #52525b;
+    --color-nav-off: #a1a1aa;
+    --color-shot: #191a20;
+    --color-live: #3fb950;
+    --color-shine: rgb(255 255 255 / 0.09);
+    --color-dot: rgb(255 255 255 / 0.14);
+  }
   html {
     color: var(--color-ink);
     /* Diagonal hatch behind the framed column. */
@@ -92,7 +122,7 @@
       left: -70%;
       width: 45%;
       height: 100%;
-      background: linear-gradient(100deg, transparent, rgb(0 0 0 / 0.07), transparent);
+      background: linear-gradient(100deg, transparent, var(--color-shine), transparent);
       transform: skew(-22deg);
       transition: left 0.65s var(--ease-out-soft);
     }
@@ -109,7 +139,7 @@
 
 /* Dot grid placeholder for missing images. */
 @utility dots {
-  background-image: radial-gradient(rgb(0 0 0 / 0.12) 1px, transparent 1px);
+  background-image: radial-gradient(var(--color-dot) 1px, transparent 1px);
   background-size: 12px 12px;
 }
 

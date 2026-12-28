@@ -4,7 +4,7 @@ Rebuild of the layout of https://rakshity.me with Priyanshi Jain's own name and 
 
 ## Status
 Single page done: Hero (banner + floating dock nav + profile), About, Connect, Experience (accordion), Projects, Skills, Achievements, Volunteering, closing CTA + footer, "Book a call" bottom sheet. Content comes from the resume (`public/resume.pdf`, added 2026-12-26). Location and college info are left off the page on purpose (Priyanshi, 2026-12-26).
-Left out of the reference on purpose: GitHub Activity graph, globe section, dark-mode and sound toggles, custom cursor/banner canvas effect. Add later only if Priyanshi wants them.
+Left out of the reference on purpose: GitHub Activity graph, globe section, sound toggle, custom cursor/banner canvas effect. Add later only if Priyanshi wants them.
 
 ## Tech stack
 | Layer | Choice |
@@ -42,12 +42,14 @@ Left out of the reference on purpose: GitHub Activity graph, globe section, dark
 ## Colors
 `ink #0a0a0a`, `mut #737373`, `mut-2 #2f2f34`, `mut-3 #3d3d42`, `mut-4 #8a8a92`, `line #e7e7e7`, `line-2 #e4e4e7`, `surface-2 #fafafa`, `surface-3 #f4f4f5`, `shot #eef1f8`, `live #2da44e`.
 
+Dark theme (added 2026-12-29, switch in the dock: moon/sun that spins once per click): `html[data-theme="dark"]` in `globals.css` overrides the same tokens; light is always the default and the choice is saved in `localStorage`. Use tokens, not fixed colours (text on `bg-ink` is `text-surface`); `dark:` works for one-offs.
+
 ## Files
 ```
 src/app/            layout.tsx, page.tsx, globals.css
 src/components/
   sections/         Hero, About, Connect, Experience, Projects, Skills, Closing
-  ui/               Dock, Pill, Chip (+LinkChip, SectionTitle), Booking (provider, sheet, BookButton), Typewriter, RollingText
+  ui/               Dock, ThemeToggle, Pill, Chip (+LinkChip, SectionTitle), Booking (provider, sheet, BookButton), Typewriter, RollingText
 src/content/site.ts
 ```
 

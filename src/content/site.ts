@@ -64,6 +64,7 @@ export const site = {
     { label: "Skills", href: "#skills" },
     { label: "Projects", href: "#projects" },
   ] as Link[],
+  themeToggleLabel: "Switch between light and dark mode",
 
   hero: {
     bookLabel: "Book a call",

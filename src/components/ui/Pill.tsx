@@ -40,7 +40,7 @@ type Props = {
 
 /** Dark pill button with rolling-letter hover (rakshity.me .rk-pill.rk-roll). */
 export function Pill({ label, icon, href, onClick, big, className = "" }: Props) {
-  const cls = `group inline-flex items-center gap-[7px] rounded-lg bg-ink font-medium text-white transition-colors hover:bg-ink-hover focus-visible:outline-2 focus-visible:outline-offset-2 ${
+  const cls = `group inline-flex items-center gap-[7px] rounded-lg bg-ink font-medium text-surface transition-colors hover:bg-ink-hover focus-visible:outline-2 focus-visible:outline-offset-2 ${
     big ? "h-[42px] px-[18px] text-[13px]" : "h-[34px] px-[13px] text-[12px]"
   } ${className}`;
   const inner = (

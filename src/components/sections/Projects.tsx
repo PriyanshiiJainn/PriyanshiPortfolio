@@ -39,7 +39,7 @@ export function Projects() {
           >
             <div className={`px-4 pt-4 md:p-[22px] ${flip ? "md:order-2" : ""}`}>
               <div className="group relative h-[214px] overflow-hidden rounded-xl border border-line bg-shot">
-                <DotField color="10 10 30" baseAlpha={0.12} peakAlpha={0.55} />
+                <DotField color="10 10 30" baseAlpha={0.12} peakAlpha={0.55} className="dark:invert" />
                 <div
                   className={`absolute overflow-hidden ${
                     p.imageRatio
