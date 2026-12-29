@@ -5,8 +5,8 @@
 
 /* Design tokens captured from rakshity.me (see CLAUDE.md). */
 @theme {
-  --color-page: #ffffff;
-  --color-pattern: #efefef;
+  --color-page: #f0f0f2;
+  --color-pattern: #e0e0e4;
   --color-surface: #ffffff;
   --color-surface-2: #fafafa;
   --color-surface-3: #f4f4f5;
@@ -30,6 +30,7 @@
   --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
+  --breakpoint-sm: 640px; /* same unit as md, or sm rules would override md ones */
   --breakpoint-md: 721px;
 
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
@@ -47,8 +48,8 @@
   /* Dark theme: same tokens, new values. */
   html[data-theme="dark"] {
     color-scheme: dark;
-    --color-page: #0a0a0b;
-    --color-pattern: #1b1b1e;
+    --color-page: #050506;
+    --color-pattern: #151518;
     --color-surface: #111113;
     --color-surface-2: #18181b;
     --color-surface-3: #222226;
@@ -135,6 +136,52 @@
       left: 130%;
     }
   }
+}
+
+/* Clear glass bead on the dock: lit from above, a bright rim, and light pooling at the bottom. */
+@utility glass-lens {
+  --rim: conic-gradient(from 210deg, rgb(120 150 220 / 0.55), #fff 18%, rgb(255 214 190 / 0.7) 34%, rgb(150 165 205 / 0.35) 55%, #fff 74%, rgb(120 150 220 / 0.55));
+  --gloss: linear-gradient(rgb(255 255 255 / 0.95), rgb(255 255 255 / 0.1));
+  background: linear-gradient(rgb(214 222 240 / 0.75), rgb(238 242 251 / 0.6) 50%, rgb(203 214 240 / 0.8));
+  box-shadow:
+    inset 0 -4px 8px -2px rgb(255 255 255 / 0.95),
+    inset 0 0 6px rgb(110 135 195 / 0.28),
+    0 0 0 1px rgb(60 75 115 / 0.13),
+    0 8px 16px -7px rgb(40 55 100 / 0.4),
+    0 1px 3px rgb(40 50 80 / 0.12);
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 2px 9px 52%;
+    border-radius: 999px;
+    background: var(--gloss);
+  }
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1.5px;
+    background: var(--rim);
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+  }
+  [data-theme="dark"] & {
+    --rim: conic-gradient(from 210deg, rgb(140 165 235 / 0.5), rgb(255 255 255 / 0.65) 18%, rgb(255 205 175 / 0.3) 34%, rgb(255 255 255 / 0.08) 55%, rgb(255 255 255 / 0.5) 74%, rgb(140 165 235 / 0.5));
+    --gloss: linear-gradient(rgb(255 255 255 / 0.22), rgb(255 255 255 / 0.02));
+    background: linear-gradient(rgb(255 255 255 / 0.13), rgb(255 255 255 / 0.05) 50%, rgb(150 170 235 / 0.2));
+    box-shadow:
+      inset 0 -4px 8px -3px rgb(190 205 255 / 0.3),
+      0 8px 16px -7px rgb(0 0 0 / 0.7);
+  }
+}
+
+/* Laid over a picture: blurs it towards the edges and leaves the middle sharp. */
+@utility blur-edges {
+  backdrop-filter: blur(7px);
+  mask-image:
+    linear-gradient(to right, #000 3%, transparent 24%, transparent 76%, #000 97%), linear-gradient(#000, transparent 30%, transparent 78%, #000);
 }
 
 /* Dot grid placeholder for missing images. */

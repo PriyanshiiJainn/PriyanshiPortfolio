@@ -27,11 +27,11 @@ Left out of the reference on purpose: GitHub Activity graph, globe section, soun
 8. **No fabricated testimonials or stats.**
 
 ## Layout (from rakshity.me, captured at 1440px)
-- Page: white with a 135° hatch (`#efefef` 1px lines every 8px); body padding 28px 12px (12px 6px mobile).
+- Page: light grey `#f0f0f2` so the white column stands out (Priyanshi, 2026-12-30), with a 135° hatch (`#e0e0e4` 1px lines every 8px); body padding 28px 12px (12px 6px mobile).
 - Column: `max-w-[860px]`, 1px `#e7e7e7` border, white fill. Base text 14px / 1.55.
 - Section title: 21px / 400, padding 14px 26px, rule above and below.
-- Hero: 230px dark banner (`#222`, grayscale image or dot grid) with the dock floating 18px from the top; profile row: 92px avatar card (radius 14, pad 4), name 28px/500, typewriter roles 16px muted, two pills.
-- Dock: white pill, 38px avatar, links 112×40 (80 mobile), glass lens slides to the section in view.
+- Hero: 230px dark banner (`#222`, grayscale image or Yuzen) with the dock floating over it; profile row: 92px avatar card (radius 14, pad 4), name 28px/500, typewriter roles 16px muted, two pills.
+- Dock: white pill 14px from the top, 40px avatar, links 96×40 (60×36 mobile), glass lens (`glass-lens`, 84×32, slimmer than the link) slides to the section in view; sliding light/dark switch at the end.
 - Pills: `#0a0a0a`, radius 8, height 34 (42 big), 12px/500, rolling-letter hover.
 - About: disc list 14.5px / 1.75, underlined terms; project names show a hover preview card (desktop).
 - Experience: 40px initial badge, company 16px/500, mono dates 11.5px, role · location 13.5px muted; chevron toggles a panel with paragraph, bullets, mono labels, chips (pop-in) and link chips.
@@ -39,10 +39,12 @@ Left out of the reference on purpose: GitHub Activity graph, globe section, soun
 - Skills: 150px mono uppercase label + chips per row, each with a coloured icon from `ui/skillIcon.tsx` (Simple Icons paths, keyed by skill name).
 - Closing: centred 22px line with bold end, big "Book a free call" pill; footer credit 13px.
 
+- Banner: Yuzen the kitten, full width with blurred edges (`blur-edges`), in place of the dot grid (Priyanshi, 2026-12-30: not in the footer). It looks up at dock tabs on hover, focus and click. `ui/Kitten.tsx` shows `public/yuzen/`, a built copy of `C:\projects\cute-uzen`, in an iframe, with its speech bubble and buttons hidden. Never edit the cute-uzen project for the portfolio. To refresh the copy, in PowerShell from cute-uzen: `npm run build -- --base /yuzen/ --outDir ../PriyanshiPortfolio/public/yuzen --emptyOutDir`.
+
 ## Colors
 `ink #0a0a0a`, `mut #737373`, `mut-2 #2f2f34`, `mut-3 #3d3d42`, `mut-4 #8a8a92`, `line #e7e7e7`, `line-2 #e4e4e7`, `surface-2 #fafafa`, `surface-3 #f4f4f5`, `shot #eef1f8`, `live #2da44e`.
 
-Dark theme (added 2026-12-29, switch in the dock: moon/sun that spins once per click): `html[data-theme="dark"]` in `globals.css` overrides the same tokens; light is always the default and the choice is saved in `localStorage`. Use tokens, not fixed colours (text on `bg-ink` is `text-surface`); `dark:` works for one-offs.
+Dark theme (added 2026-12-29, plain grey sliding switch in the dock, sun/moon on the knob, no spin (Priyanshi, 2026-12-30)): `html[data-theme="dark"]` in `globals.css` overrides the same tokens; light is always the default and the choice is saved in `localStorage`. Use tokens, not fixed colours (text on `bg-ink` is `text-surface`); `dark:` works for one-offs.
 
 ## Files
 ```

@@ -49,7 +49,7 @@ export const site = {
   bookingUrl: "https://cal.com/priyanshi-jain",
   bookingSubject: "Book a call",
   photo: { src: "/pfp.jpg", alt: "Priyanshi Jain" },
-  // Wide image at the top of the page (shown in grayscale). Leave undefined for a dotted placeholder.
+  // Wide image at the top of the page (shown in grayscale). Leave undefined to show Yuzen the kitten.
   banner: undefined as string | undefined, // TODO e.g. "/banner.jpg"
   seo: {
     title: "Priyanshi Jain | AI Full Stack Developer",
@@ -64,11 +64,13 @@ export const site = {
     { label: "Skills", href: "#skills" },
     { label: "Projects", href: "#projects" },
   ] as Link[],
-  themeToggleLabel: "Switch between light and dark mode",
+  themeToggleLabel: "Dark mode",
 
   hero: {
     bookLabel: "Book a call",
     emailLabel: "Send an email",
+    // Built copy of the cute-uzen project. See CLAUDE.md for how to refresh it.
+    kitten: { src: "/yuzen/index.html", title: "Yuzen, a black kitten in a flower meadow" },
   },
 
   about: {

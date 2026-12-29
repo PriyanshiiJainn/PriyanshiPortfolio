@@ -1,62 +1,63 @@
 "use client";
 
-import { useState } from "react";
+import { useSyncExternalStore } from "react";
 import { site } from "@/content/site";
 
+const watchTheme = (changed: () => void) => {
+  const seen = new MutationObserver(changed);
+  seen.observe(document.documentElement, { attributeFilter: ["data-theme"] });
+  return () => seen.disconnect();
+};
+const isDark = () => document.documentElement.dataset.theme === "dark";
+
+const toggle = () => {
+  const next = isDark() ? "light" : "dark";
+  document.documentElement.dataset.theme = next;
+  try {
+    localStorage.setItem("theme", next);
+  } catch {
+    // Storage blocked: the theme still applies until the page is reloaded.
+  }
+};
+
 /**
- * Light/dark switch. The theme lives on <html data-theme>, not in React state: the inline script in
- * layout.tsx restores it before first paint, and CSS picks the icon, so nothing flashes on load.
+ * Sliding light/dark switch: sun on the left when off, moon on the right when dark mode is on.
+ * The theme lives on <html data-theme>: the inline script in layout.tsx restores it before first paint,
+ * and CSS places the knob and picks the icon, so nothing flashes on load.
  */
 export function ThemeToggle() {
-  const [turns, setTurns] = useState(0);
-
-  const toggle = () => {
-    setTurns((t) => t + 1);
-    const root = document.documentElement;
-    const next = root.dataset.theme === "dark" ? "light" : "dark";
-    root.dataset.theme = next;
-    try {
-      localStorage.setItem("theme", next);
-    } catch {
-      // Storage blocked: the theme still applies until the page is reloaded.
-    }
-  };
+  const dark = useSyncExternalStore(watchTheme, isDark, () => false); // for screen readers only
 
   return (
     <button
       type="button"
+      role="switch"
+      aria-checked={dark}
       onClick={toggle}
       aria-label={site.themeToggleLabel}
       title={site.themeToggleLabel}
-      className="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full text-ink transition-colors hover:bg-surface-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+      className="relative h-6 w-[42px] shrink-0 cursor-pointer rounded-full border border-line-3 bg-line-2 transition-colors duration-200 before:absolute before:-inset-2 before:content-[''] hover:border-line-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink md:h-7 md:w-[50px]"
     >
-      {/* One full spin per click; the moon and sun swap halfway through. */}
-      <span
-        className="relative size-5 transition-transform duration-700 ease-out-soft motion-reduce:transition-none"
-        style={{ transform: `rotate(${turns * 360}deg)` }}
-      >
-        <svg {...icon} className={`${face} dark:scale-50 dark:opacity-0`}>
-          <path d="M19.500 15.300A8.300 8.300 0 1 1 10.200 4.200a9 9 0 0 0 9.300 11.100Z" />
-          <path d="M18.500 3.500v4M16.500 5.500h4" />
-          <path d="M7.400 12.300h.01M10.800 13.500h.01M7.300 15.500c.8 1.200 2.200 1.700 3.500 1.200" />
+      <span className="absolute top-0.5 left-0.5 flex size-[18px] items-center justify-center rounded-full bg-white text-[#3d3d42] shadow-[0_1px_2px_rgb(0_0_0/0.18),0_0_0_0.5px_rgb(0_0_0/0.08)] transition-[translate,background-color,color] duration-300 ease-out-soft motion-reduce:transition-none md:size-[22px] dark:translate-x-[18px] dark:bg-[#46464d] dark:text-white md:dark:translate-x-[22px]">
+        <svg {...icon} className={`${face} dark:opacity-0`}>
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M4.930 4.930l1.410 1.410M17.660 17.660l1.410 1.410M2 12h2M20 12h2M4.930 19.070l1.410-1.410M17.660 6.340l1.410-1.410" />
         </svg>
-        <svg {...icon} className={`${face} scale-50 opacity-0 dark:scale-100 dark:opacity-100`}>
-          <circle cx="12" cy="12" r="5" />
-          <path d="M12 2v1.800M12 20.200V22M4.900 4.900l1.300 1.300M17.800 17.800l1.300 1.300M2 12h1.800M20.200 12H22M4.900 19.100l1.300-1.300M17.800 6.200l1.300-1.300" />
-          <path d="M10.300 11.200h.01M13.700 11.200h.01M10.200 13.300c1 1 2.600 1 3.600 0" />
+        <svg {...icon} className={`${face} opacity-0 dark:opacity-100`}>
+          <path d="M20.500 14.200A8.500 8.500 0 1 1 9.800 3.500a7 7 0 0 0 10.700 10.700Z" />
         </svg>
       </span>
     </button>
   );
 }
 
-const face = "absolute inset-0 size-full transition-[opacity,scale] duration-300 motion-reduce:transition-none";
+const face = "absolute size-3 transition-opacity duration-200 motion-reduce:transition-none md:size-3.5";
 const icon = {
   "aria-hidden": true,
   viewBox: "0 0 24 24",
   fill: "none",
   stroke: "currentColor",
-  strokeWidth: 1.6,
+  strokeWidth: 2,
   strokeLinecap: "round",
   strokeLinejoin: "round",
 } as const;

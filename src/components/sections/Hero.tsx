@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { site } from "@/content/site";
 import { Dock } from "@/components/ui/Dock";
-import { DotField } from "@/components/ui/DotField";
+import { Kitten } from "@/components/ui/Kitten";
 import { Typewriter } from "@/components/ui/Typewriter";
 import { Pill } from "@/components/ui/Pill";
 import { BookButton } from "@/components/ui/Booking";
@@ -13,7 +13,7 @@ export function Hero() {
         {site.banner ? (
           <Image src={site.banner} alt="" fill priority sizes="860px" className="object-cover object-[50%_42%] grayscale contrast-[1.08]" />
         ) : (
-          <DotField />
+          <Kitten />
         )}
         <Dock />
       </div>
