@@ -138,21 +138,20 @@
   }
 }
 
-/* Clear glass bead on the dock: lit from above, a bright rim, and light pooling at the bottom. */
+/* Clear glass on the dock, in the same neutral greys as the bar and the theme switch. */
 @utility glass-lens {
-  --rim: conic-gradient(from 210deg, rgb(120 150 220 / 0.55), #fff 18%, rgb(255 214 190 / 0.7) 34%, rgb(150 165 205 / 0.35) 55%, #fff 74%, rgb(120 150 220 / 0.55));
-  --gloss: linear-gradient(rgb(255 255 255 / 0.95), rgb(255 255 255 / 0.1));
-  background: linear-gradient(rgb(214 222 240 / 0.75), rgb(238 242 251 / 0.6) 50%, rgb(203 214 240 / 0.8));
+  --rim: linear-gradient(rgb(255 255 255 / 0.95), rgb(0 0 0 / 0.08) 45%, rgb(255 255 255 / 0.9));
+  --gloss: linear-gradient(rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.05));
+  background: linear-gradient(#e6e6e9, #f4f4f5 55%, #ebebed);
   box-shadow:
-    inset 0 -4px 8px -2px rgb(255 255 255 / 0.95),
-    inset 0 0 6px rgb(110 135 195 / 0.28),
-    0 0 0 1px rgb(60 75 115 / 0.13),
-    0 8px 16px -7px rgb(40 55 100 / 0.4),
-    0 1px 3px rgb(40 50 80 / 0.12);
+    inset 0 -3px 6px -2px rgb(255 255 255 / 0.9),
+    0 0 0 1px rgb(0 0 0 / 0.08),
+    0 4px 10px -5px rgb(0 0 0 / 0.28),
+    0 1px 2px rgb(0 0 0 / 0.08);
   &::before {
     content: "";
     position: absolute;
-    inset: 2px 9px 52%;
+    inset: 2px 9px 54%;
     border-radius: 999px;
     background: var(--gloss);
   }
@@ -161,19 +160,17 @@
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    padding: 1.5px;
+    padding: 1px;
     background: var(--rim);
     mask:
       linear-gradient(#000 0 0) content-box exclude,
       linear-gradient(#000 0 0);
   }
   [data-theme="dark"] & {
-    --rim: conic-gradient(from 210deg, rgb(140 165 235 / 0.5), rgb(255 255 255 / 0.65) 18%, rgb(255 205 175 / 0.3) 34%, rgb(255 255 255 / 0.08) 55%, rgb(255 255 255 / 0.5) 74%, rgb(140 165 235 / 0.5));
-    --gloss: linear-gradient(rgb(255 255 255 / 0.22), rgb(255 255 255 / 0.02));
-    background: linear-gradient(rgb(255 255 255 / 0.13), rgb(255 255 255 / 0.05) 50%, rgb(150 170 235 / 0.2));
-    box-shadow:
-      inset 0 -4px 8px -3px rgb(190 205 255 / 0.3),
-      0 8px 16px -7px rgb(0 0 0 / 0.7);
+    --rim: linear-gradient(rgb(255 255 255 / 0.34), rgb(255 255 255 / 0.08) 50%, rgb(255 255 255 / 0.2));
+    --gloss: linear-gradient(rgb(255 255 255 / 0.12), rgb(255 255 255 / 0));
+    background: linear-gradient(#35353a, #2a2a2e 55%, #313136);
+    box-shadow: 0 4px 10px -4px rgb(0 0 0 / 0.6);
   }
 }
 

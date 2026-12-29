@@ -31,7 +31,7 @@ Left out of the reference on purpose: GitHub Activity graph, globe section, soun
 - Column: `max-w-[860px]`, 1px `#e7e7e7` border, white fill. Base text 14px / 1.55.
 - Section title: 21px / 400, padding 14px 26px, rule above and below.
 - Hero: 230px dark banner (`#222`, grayscale image or Yuzen) with the dock floating over it; profile row: 92px avatar card (radius 14, pad 4), name 28px/500, typewriter roles 16px muted, two pills.
-- Dock: white pill 14px from the top, 40px avatar, links 96×40 (60×36 mobile), glass lens (`glass-lens`, 84×32, slimmer than the link) slides to the section in view; sliding light/dark switch at the end.
+- Dock: white pill 14px from the top, 40px avatar, links 96×40 (60×36 mobile), glass lens (`glass-lens`, neutral greys to match the bar, 84×32, slimmer than the link) slides to the section in view; sliding light/dark switch at the end.
 - Pills: `#0a0a0a`, radius 8, height 34 (42 big), 12px/500, rolling-letter hover.
 - About: disc list 14.5px / 1.75, underlined terms; project names show a hover preview card (desktop).
 - Experience: 40px initial badge, company 16px/500, mono dates 11.5px, role · location 13.5px muted; chevron toggles a panel with paragraph, bullets, mono labels, chips (pop-in) and link chips.
