@@ -70,7 +70,12 @@ export const site = {
     bookLabel: "Book a call",
     emailLabel: "Send an email",
     // Built copy of the cute-uzen project. See CLAUDE.md for how to refresh it.
-    kitten: { src: "/yuzen/index.html", title: "Yuzen, a black kitten in a flower meadow" },
+    kitten: {
+      src: "/yuzen/index.html",
+      title: "Yuzen, a black kitten in a flower meadow",
+      // The same meadow without the cat, shown while the live one loads.
+      stills: { day: "/banner/day.webp", dusk: "/banner/dusk.webp", night: "/banner/night.webp" },
+    },
   },
 
   about: {
