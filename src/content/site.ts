@@ -74,7 +74,7 @@ export const site = {
       src: "/yuzen/index.html",
       title: "Yuzen, a black kitten in a flower meadow",
       // The same meadow without the cat, shown while the live one loads.
-      stills: { day: "/banner/day.webp", dusk: "/banner/dusk.webp", night: "/banner/night.webp" },
+      stills: { day: "/banner/day.webp", night: "/banner/night.webp" },
     },
   },
 

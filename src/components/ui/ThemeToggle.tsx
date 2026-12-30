@@ -8,7 +8,9 @@ const watchTheme = (changed: () => void) => {
   seen.observe(document.documentElement, { attributeFilter: ["data-theme"] });
   return () => seen.disconnect();
 };
-const isDark = () => document.documentElement.dataset.theme === "dark";
+export const isDark = () => document.documentElement.dataset.theme === "dark";
+/** Whether dark mode is on; null until the page has hydrated. */
+export const useDark = () => useSyncExternalStore<boolean | null>(watchTheme, isDark, () => null);
 
 const toggle = () => {
   const next = isDark() ? "light" : "dark";
@@ -26,7 +28,7 @@ const toggle = () => {
  * and CSS places the knob and picks the icon, so nothing flashes on load.
  */
 export function ThemeToggle() {
-  const dark = useSyncExternalStore(watchTheme, isDark, () => false); // for screen readers only
+  const dark = useDark() ?? false; // for screen readers only
 
   return (
     <button

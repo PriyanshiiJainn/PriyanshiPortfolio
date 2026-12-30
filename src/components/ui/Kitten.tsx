@@ -1,8 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState } from "react";
 import { site } from "@/content/site";
+import { isDark, useDark } from "./ThemeToggle";
 
 const LOOK_MS = 1500; // how long the cat looks at a tab; much longer and it gets up to chase it
 
@@ -12,34 +13,34 @@ const FIT = `
   .speech, .controls { display: none !important; }
 `;
 
-const never = () => () => {};
-/** The still that matches the sky the scene will show: it follows the visitor's clock (cute-uzen's daylight.ts). */
-const stillNow = () => {
-  const d = new Date();
-  const h = d.getHours() + d.getMinutes() / 60;
-  const { day, dusk, night } = site.hero.kitten.stills;
-  return h < 4.75 || h >= 19.25 ? night : h < 6 || h >= 17.5 ? dusk : day;
-};
+const { src, title, stills } = site.hero.kitten;
+
+// The scene reads its time of day from `?hour=` in its address: early afternoon in light mode, deep night in dark.
+// Between the two its sky always passes through the evening.
+const sceneUrl = (dark: boolean) => `${src}?hour=${dark ? 22 : 13}`;
+const SKY_PACE = 1.4; // about 5 seconds from day to night; higher is faster (see scripts/tune-yuzen.mjs)
 
 /**
  * Yuzen, the kitten in the meadow, filling the banner: a built copy of the cute-uzen project in public/yuzen.
- * A still of the empty meadow shows at once; the live scene loads after the page and fades in over it. It stops drawing while out of view, and looks up at dock tabs when they are
- * hovered, focused or clicked. Listens on the parent, like DotField, so the dock needs no wiring.
+ * A still of the empty meadow shows at once; the live scene loads after the page and fades in over it.
+ * It is day in light mode and night in dark mode. It stops drawing while out of view, and looks up at dock tabs when
+ * they are hovered, focused or clicked. Listens on the parent, like DotField, so the dock needs no wiring.
  */
 export function Kitten() {
   const box = useRef<HTMLDivElement>(null);
   const frame = useRef<HTMLIFrameElement>(null);
   const seen = useRef(true);
+  const loaded = useRef(false);
   const resume = useRef<(() => void) | null>(null);
-  const [load, setLoad] = useState(false);
+  const [url, setUrl] = useState<string | null>(null); // set once: changing it would reload the scene
   const [shown, setShown] = useState(false);
-  const still = useSyncExternalStore(never, stillNow, () => null);
+  const dark = useDark();
 
   // Start after everything else on the page.
   useEffect(() => {
     let timer = 0;
     const start = () => {
-      timer = window.setTimeout(() => setLoad(true), 50); // one paint first
+      timer = window.setTimeout(() => setUrl(sceneUrl(isDark())), 50); // one paint first
     };
     if (document.readyState === "complete") start();
     else window.addEventListener("load", start, { once: true });
@@ -82,9 +83,19 @@ export function Kitten() {
     };
   }, []);
 
+  // Switching the theme moves the scene's clock; the sky then changes on its own.
+  const setHour = () => {
+    const win = frame.current?.contentWindow;
+    if (win && loaded.current) win.history.replaceState(null, "", sceneUrl(isDark()));
+  };
+  useEffect(setHour, [dark]);
+
   const onLoad = (el: HTMLIFrameElement) => {
-    const win = el.contentWindow;
+    const win = el.contentWindow as (Window & typeof globalThis & { skyPace?: number }) | null;
     if (!win) return;
+    win.skyPace = matchMedia("(prefers-reduced-motion: reduce)").matches ? 1000 : SKY_PACE; // 1000: no transition
+    loaded.current = true;
+    setHour(); // the theme may have changed while it loaded
     const style = win.document.createElement("style");
     style.textContent = FIT;
     win.document.head.append(style);
@@ -114,12 +125,12 @@ export function Kitten() {
 
   return (
     <div ref={box} className="absolute inset-0">
-      {still && <Image src={still} alt="" fill priority sizes="860px" className="object-cover" />}
-      {load && (
+      {dark !== null && <Image src={dark ? stills.night : stills.day} alt="" fill priority sizes="860px" className="object-cover" />}
+      {url && (
         <iframe
           ref={frame}
-          src={site.hero.kitten.src}
-          title={site.hero.kitten.title}
+          src={url}
+          title={title}
           onLoad={(e) => onLoad(e.currentTarget)}
           tabIndex={-1}
           className={`relative block size-full border-0 transition-opacity duration-500 ${shown ? "" : "opacity-0"}`}
