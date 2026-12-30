@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { site } from "@/content/site";
 import { ThemeToggle } from "./ThemeToggle";
@@ -47,9 +46,6 @@ export function Dock() {
         aria-label="Primary"
         className="pointer-events-auto flex items-center gap-0.5 rounded-full border border-line bg-surface p-1 sm:gap-2 sm:p-1.5 md:p-2 shadow-[0_12px_34px_-14px_rgb(0_0_0/0.35),0_2px_6px_rgb(0_0_0/0.05)]"
       >
-        <span className="mr-3 hidden size-10 shrink-0 rounded-full border border-line-3 bg-surface p-0.5 md:block">
-          <Image src={site.photo.src} alt="" width={36} height={36} className="size-full rounded-full object-cover" />
-        </span>
         <div ref={row} onMouseLeave={() => setHovered(null)} className="relative flex">
           <span
             ref={glass}
