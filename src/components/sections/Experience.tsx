@@ -14,8 +14,8 @@ function Row({ item, first }: { item: Entry; first: boolean }) {
   return (
     <div className={`border-b border-line last:border-b-0 ${open ? "is-open" : ""}`}>
       <div className="flex items-start gap-3 px-[18px] py-4 md:gap-3.5 md:px-[26px] md:py-[18px]">
-        <div className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-[10px] border border-line-2 bg-surface text-[15px] font-medium">
-          {item.logo ? <Image src={item.logo} alt="" width={40} height={40} className="size-full object-cover" /> : item.company.charAt(0)}
+        <div className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-full border border-line-2 bg-surface text-[15px] font-medium">
+          {item.logo ? <Image src={item.logo} alt="" width={40} height={40} className={`size-full object-cover ${item.logoInset ? "bg-white p-1" : ""}`} /> : item.company.charAt(0)}
         </div>
         <div className="min-w-0 flex-1">
           <div className="flex flex-col gap-0.5 md:flex-row md:items-baseline md:justify-between md:gap-3">

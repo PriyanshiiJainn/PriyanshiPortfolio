@@ -13,7 +13,8 @@ export type Link = { label: string; href: string };
 /** One row in Experience or Volunteering. Rows with no bullets, groups or links don't expand. */
 export type Entry = {
   company: string;
-  logo?: string; // square image; without one the badge shows the first letter
+  logo?: string; // square image, shown in a circle; without one the badge shows the first letter
+  logoInset?: boolean; // the logo reaches its edges: shrink it so the circle does not cut it
   role: string;
   location?: string;
   period?: string;
@@ -137,6 +138,7 @@ export const site = {
       {
         company: "LOSC",
         logo: "/logos/losc-optica.webp",
+        logoInset: true,
         role: "Web Development Lead",
         period: "Jan 2026 - Present",
         summary: "Leading the team behind a full-stack CMS that lets non-technical users manage content on their own.",
@@ -252,6 +254,7 @@ export const site = {
       {
         company: "BloodConnect",
         logo: "/logos/bloodconnect.webp",
+        logoInset: true,
         role: "Camp Executive",
         bullets: [
           "Organized blood donation camps by coordinating with blood banks, hospitals, donors and organizers.",

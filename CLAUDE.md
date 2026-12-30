@@ -14,7 +14,7 @@ Left out of the reference on purpose: GitHub Activity graph, globe section, soun
 | Font | Poppins via `next/font/google` (Priyanshi's choice; the reference uses system-ui/Geist) |
 | Content | `src/content/site.ts` |
 | Booking | `site.bookingUrl` (Cal.com/Calendly) shown in an iframe sheet; empty → button opens email |
-| Deploy | Firebase Hosting, free Spark plan: `npm run build` writes `out/`, then `npx firebase-tools deploy --only hosting`. Images are not resized at build, so keep `public/` images about 2-3x their display size |
+| Deploy | Firebase Hosting, free Spark plan: `npm run build` writes `out/`, then `npx firebase-tools deploy --only hosting --project priyanshi-jain`. `firebase.json` sends `no-cache` for everything but `/_next/static`, so a deploy shows at once. Images are not resized at build, so keep `public/` images about 2-3x their display size |
 
 ## Guardrails
 1. **Match the layout and feel, not the assets.** All text, names, projects and images are Priyanshi's. No copied images or copy from rakshity.me.
@@ -35,7 +35,7 @@ Left out of the reference on purpose: GitHub Activity graph, globe section, soun
 - Dock: white pill 14px from the top, no photo in it (Priyanshi, 2026-12-30: it is already in the profile row), links 40px high (36 mobile) with equal padding around each word, so gaps are uniform, glass lens (`glass-lens`, neutral greys to match the bar, 32px high, sized to the word it is on) slides to the section in view; sliding light/dark switch at the end.
 - Pills: `#0a0a0a`, radius 8, height 34 (42 big), 12px/500, rolling-letter hover.
 - About: disc list 14.5px / 1.75, underlined terms; project names show a hover preview card (desktop).
-- Experience: 40px initial badge, company 16px/500, mono dates 11.5px, role · location 13.5px muted; chevron toggles a panel with paragraph, bullets, mono labels, chips (pop-in) and link chips.
+- Experience: 40px round logo (initial without one; `logoInset` shrinks logos whose text reaches the edge), company 16px/500, mono dates 11.5px, role · location 13.5px muted; chevron toggles a panel with paragraph, bullets, mono labels, chips (pop-in) and link chips.
 - Projects: rows, screenshot and text side by side (1.3 : 1, side alternating), 26px padding and gap (18px stacked on mobile). The dotted frame hugs the whole screenshot with 16px on every side (12px mobile), height from `imageRatio` (default 16/10), so nothing is cropped (Priyanshi, 2026-12-30); status dot (LIVE green / BUILDING ring), tags, "Live" pill.
 - Skills: 150px mono uppercase label + chips per row, each with a coloured icon from `ui/skillIcon.tsx` (Simple Icons paths, keyed by skill name).
 - Closing: centred 22px line with bold end, big "Book a free call" pill; footer credit 13px.

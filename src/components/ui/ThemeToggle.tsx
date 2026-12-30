@@ -38,9 +38,9 @@ export function ThemeToggle() {
       onClick={toggle}
       aria-label={site.themeToggleLabel}
       title={site.themeToggleLabel}
-      className="relative mr-1 ml-[7px] h-5 w-9 shrink-0 cursor-pointer rounded-full bg-line-2 ring-1 ring-line-3 ring-inset transition-colors duration-200 before:absolute before:-inset-x-1.5 before:-inset-y-3 before:content-[''] hover:ring-line-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink md:mr-2 md:ml-3 md:h-[22px] md:w-10"
+      className="relative mr-2 ml-[7px] flex h-5 w-9 shrink-0 items-center p-[3px] cursor-pointer rounded-full bg-line-2 ring-1 ring-line-3 ring-inset transition-colors duration-200 before:absolute before:-inset-x-1.5 before:-inset-y-3 before:content-[''] hover:ring-line-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink md:mr-2 md:ml-3 md:h-6 md:w-11"
     >
-      <span className="absolute top-[3px] left-[3px] flex size-3.5 items-center justify-center rounded-full bg-white text-[#3d3d42] shadow-[0_1px_2px_rgb(0_0_0/0.18),0_0_0_0.5px_rgb(0_0_0/0.08)] transition-[translate,background-color,color] duration-300 ease-out-soft motion-reduce:transition-none md:size-4 dark:translate-x-4 dark:bg-[#46464d] dark:text-white md:dark:translate-x-[18px]">
+      <span className="relative flex size-3.5 shrink-0 items-center justify-center rounded-full bg-white text-[#3d3d42] shadow-[0_1px_2px_rgb(0_0_0/0.18),0_0_0_0.5px_rgb(0_0_0/0.08)] transition-[translate,background-color,color] duration-300 ease-out-soft motion-reduce:transition-none md:size-[18px] dark:translate-x-4 dark:bg-[#46464d] dark:text-white md:dark:translate-x-5">
         <svg {...icon} className={`${face} dark:opacity-0`}>
           <circle cx="12" cy="12" r="4" />
           <path d="M12 2v2M12 20v2M4.930 4.930l1.410 1.410M17.660 17.660l1.410 1.410M2 12h2M20 12h2M4.930 19.070l1.410-1.410M17.660 6.340l1.410-1.410" />
@@ -53,7 +53,7 @@ export function ThemeToggle() {
   );
 }
 
-const face = "absolute size-2.5 transition-opacity duration-200 motion-reduce:transition-none md:size-[11px]";
+const face = "absolute size-2.5 transition-opacity duration-200 motion-reduce:transition-none md:size-3";
 const icon = {
   "aria-hidden": true,
   viewBox: "0 0 24 24",

@@ -63,7 +63,7 @@ export function Dock() {
               onFocus={() => setHovered(i)}
               onBlur={() => setHovered(null)}
               aria-current={i === active ? "true" : undefined}
-              className={`relative z-[2] flex h-9 items-center px-[clamp(3px,calc((100vw-285px)/10),10px)] text-[10.5px] whitespace-nowrap transition-colors duration-200 sm:px-4 sm:text-[13px] md:h-10 md:px-5 md:text-[14px] ${
+              className={`relative z-[2] flex h-9 items-center px-[clamp(3px,calc((100vw-289px)/10),10px)] text-[10.5px] whitespace-nowrap transition-colors duration-200 sm:px-4 sm:text-[13px] md:h-10 md:px-5 md:text-[14px] ${
                 i === lens ? "text-ink" : "text-nav-off"
               }`}
             >
