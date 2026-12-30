@@ -12,9 +12,9 @@ const EASE = 0.14; // how fast dots follow (0–1)
 type Dot = { x: number; y: number; dx: number; dy: number; s: number };
 
 /**
- * Grid of dots on a canvas. Near the pointer (mouse or touch) dots grow, brighten and
+ * Grid of dots on a canvas. Near the mouse dots grow, brighten and
  * push away, then ease back. Listens on the parent, so content above it (the dock) still works.
- * Reduced motion: drawn once, static.
+ * Reduced motion and touch screens: drawn once, static, so it costs nothing while a finger scrolls over it.
  */
 export function DotField({
   color = "255 255 255",
@@ -35,7 +35,7 @@ export function DotField({
     const ctx = canvas?.getContext("2d");
     if (!canvas || !host || !ctx) return;
 
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce), (hover: none)").matches;
     let dots: Dot[] = [];
     let w = 0;
     let h = 0;
