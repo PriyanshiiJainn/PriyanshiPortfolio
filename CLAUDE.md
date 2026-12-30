@@ -29,13 +29,14 @@ Left out of the reference on purpose: GitHub Activity graph, globe section, soun
 ## Layout (from rakshity.me, captured at 1440px)
 - Page: light grey `#f0f0f2` so the white column stands out (Priyanshi, 2026-12-30), with a 135° hatch (`#e0e0e4` 1px lines every 8px); body padding 28px 12px (12px 6px mobile).
 - Column: `max-w-[860px]`, 1px `#e7e7e7` border, white fill. Base text 14px / 1.55.
-- Section title: 21px / 400, padding 14px 26px, rule above and below.
+- Side gutters: every section uses 18px on mobile and 26px from `md` up, so titles and content share one left edge (2026-12-30).
+- Section title: 21px / 400, padding 14px and the gutter, rule above and below.
 - Hero: 230px dark banner (`#222`, grayscale image or Yuzen) with the dock floating over it; profile row: 92px avatar card (radius 14, pad 4), name 28px/500, typewriter roles 16px muted, two pills.
 - Dock: white pill 14px from the top, no photo in it (Priyanshi, 2026-12-30: it is already in the profile row), links 40px high (36 mobile) with equal padding around each word, so gaps are uniform, glass lens (`glass-lens`, neutral greys to match the bar, 32px high, sized to the word it is on) slides to the section in view; sliding light/dark switch at the end.
 - Pills: `#0a0a0a`, radius 8, height 34 (42 big), 12px/500, rolling-letter hover.
 - About: disc list 14.5px / 1.75, underlined terms; project names show a hover preview card (desktop).
 - Experience: 40px initial badge, company 16px/500, mono dates 11.5px, role · location 13.5px muted; chevron toggles a panel with paragraph, bullets, mono labels, chips (pop-in) and link chips.
-- Projects: rows, image (214px framed "window" on a dotted card) and text side by side, side alternating; status dot (LIVE green / BUILDING ring), tags, "Live" pill.
+- Projects: rows, screenshot and text side by side (1.3 : 1, side alternating), 26px padding and gap (18px stacked on mobile). The dotted frame hugs the whole screenshot with 16px on every side (12px mobile), height from `imageRatio` (default 16/10), so nothing is cropped (Priyanshi, 2026-12-30); status dot (LIVE green / BUILDING ring), tags, "Live" pill.
 - Skills: 150px mono uppercase label + chips per row, each with a coloured icon from `ui/skillIcon.tsx` (Simple Icons paths, keyed by skill name).
 - Closing: centred 22px line with bold end, big "Book a free call" pill; footer credit 13px.
 

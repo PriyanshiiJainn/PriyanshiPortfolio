@@ -35,28 +35,25 @@ export function Projects() {
         return (
           <article
             key={p.name}
-            className={`grid grid-cols-1 border-b border-line last:border-b-0 ${flip ? "md:grid-cols-[1.15fr_1fr]" : "md:grid-cols-[1fr_1.15fr]"}`}
+            className={`grid grid-cols-1 gap-[18px] border-b border-line p-[18px] last:border-b-0 md:items-center md:gap-[26px] md:p-[26px] ${flip ? "md:grid-cols-[1fr_1.3fr]" : "md:grid-cols-[1.3fr_1fr]"}`}
           >
-            <div className={`px-4 pt-4 md:p-[22px] ${flip ? "md:order-2" : ""}`}>
-              <div className="group relative h-[214px] overflow-hidden rounded-xl border border-line bg-shot">
+            <div className={`min-w-0 ${flip ? "md:order-2" : ""}`}>
+              {/* The frame is the screenshot plus the same padding on every side, so nothing is cropped. */}
+              <div className="group relative overflow-hidden rounded-xl border border-line bg-shot p-3 md:p-4">
                 <DotField color="10 10 30" baseAlpha={0.12} peakAlpha={0.55} className="dark:invert" />
                 <div
-                  className={`absolute overflow-hidden ${
-                    p.imageRatio
-                      ? "inset-x-[5%] top-1/2 -translate-y-1/2 rounded-[9px]"
-                      : "inset-x-[15%] top-[34px] -bottom-px rounded-t-[9px]"
-                  } bg-surface shadow-[0_14px_30px_-10px_rgb(10_10_30/0.45),0_0_0_1px_rgb(10_10_30/0.12)] transition-transform duration-400 ease-out-soft group-hover:scale-105 motion-reduce:transition-none`}
-                  style={p.imageRatio ? { aspectRatio: p.imageRatio } : undefined}
+                  className="relative overflow-hidden rounded-lg bg-surface shadow-[0_14px_30px_-10px_rgb(10_10_30/0.45),0_0_0_1px_rgb(10_10_30/0.12)] transition-transform duration-400 ease-out-soft group-hover:scale-[1.02] motion-reduce:transition-none"
+                  style={{ aspectRatio: p.imageRatio ?? 16 / 10 }}
                 >
                   {p.image ? (
-                    <Image src={p.image} alt={`${p.name} screenshot`} fill sizes="(min-width: 721px) 300px, 90vw" className={`object-cover ${p.imageAlign === "left" ? "object-left-top" : "object-top"}`} />
+                    <Image src={p.image} alt={`${p.name} screenshot`} fill sizes="(min-width: 721px) 410px, 90vw" className="object-cover" />
                   ) : (
                     <Stats stats={p.stats ?? []} />
                   )}
                 </div>
               </div>
             </div>
-            <div className="flex flex-col justify-center px-[18px] pt-4 pb-[22px] md:px-[26px] md:py-[22px]">
+            <div className="min-w-0">
               <div className="flex items-center gap-2.5">
                 <h3 className="text-[20px] font-medium tracking-[-0.02em]">{p.name}</h3>
                 {p.status && (
@@ -78,11 +75,11 @@ export function Projects() {
                   ))}
                 </ul>
               )}
-              <div>
+              <div className="flex flex-wrap gap-1.5">
                 {p.tags.map((t) => (
                   <span
                     key={t}
-                    className="my-0.5 mr-1 inline-flex items-center rounded-md border border-line bg-surface-2 px-2 py-0.5 text-[11px] text-mut"
+                    className="inline-flex items-center rounded-md border border-line bg-surface-2 px-2 py-0.5 text-[11px] text-mut"
                   >
                     {t}
                   </span>

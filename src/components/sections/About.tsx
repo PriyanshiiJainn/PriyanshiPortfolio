@@ -20,8 +20,8 @@ function Part({ part }: { part: Rich[number] }) {
           aria-hidden
           className="pointer-events-none absolute bottom-[calc(100%+12px)] left-1/2 z-30 hidden w-60 -translate-x-1/2 translate-y-1.5 scale-96 rounded-2xl bg-shot p-2.5 opacity-0 shadow-[0_24px_48px_-16px_rgb(30_60_200/0.4),0_0_0_1px_rgb(60_90_200/0.12)] transition-[opacity,transform] duration-250 ease-out-soft group-hover:translate-y-0 group-hover:scale-100 group-hover:opacity-100 motion-reduce:transition-none md:block"
         >
-          <span className="dots relative block aspect-[16/10] overflow-hidden rounded-[9px] bg-surface">
-            <Image src={part.image} alt="" fill sizes="240px" className="object-cover object-top" />
+          <span className="dots relative block overflow-hidden rounded-[9px] bg-surface">
+            <Image src={part.image} alt="" width={960} height={600} sizes="240px" className="h-auto w-full" />
           </span>
         </span>
       )}
@@ -34,7 +34,7 @@ function FactList({ id, heading, facts }: { id: string; heading: string; facts: 
   return (
     <section id={id}>
       <SectionTitle>{heading}</SectionTitle>
-      <ul className="list-disc py-5 pr-5 pl-9 text-[14.5px] leading-[1.75] md:pt-[22px] md:pr-[26px] md:pb-6 md:pl-11">
+      <ul className="list-disc py-5 pr-[18px] pl-9 text-[14.5px] leading-[1.75] md:pt-[22px] md:pr-[26px] md:pb-6 md:pl-11">
         {facts.map((line, i) => (
           <li key={i} className="mb-3.5 last:mb-0">
             {line.map((p, j) => (

@@ -18,7 +18,7 @@ export function Hero() {
         <Dock />
       </div>
 
-      <div className="flex items-start gap-[18px] px-4 py-[18px] md:px-6 md:py-5">
+      <div className="flex items-start gap-[18px] px-[18px] py-[18px] md:px-[26px] md:py-5">
         <div className="size-[92px] shrink-0 rounded-[14px] border border-line-3 bg-surface p-1">
           <Image
             src={site.photo.src}

@@ -35,8 +35,7 @@ export type Project = {
   href?: string;
   linkLabel?: string;
   image?: string;
-  imageAlign?: "left"; // keep the left edge visible when the screenshot is cropped
-  imageRatio?: number; // width / height; set it to show a wide image uncropped
+  imageRatio?: number; // the image's width / height, so it is never cropped; 16 / 10 when left out
   stats?: Stat[];
 };
 
@@ -207,7 +206,6 @@ export const site = {
         href: "https://chromewebstore.google.com/detail/fdmpkamjbcmnngiinacfgpamkcepfejn",
         linkLabel: "Chrome Web Store",
         image: "/projects/crimps.webp",
-        imageAlign: "left",
       },
       {
         name: "Christmas Showdown",

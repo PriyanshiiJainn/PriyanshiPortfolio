@@ -13,7 +13,7 @@ function Row({ item, first }: { item: Entry; first: boolean }) {
 
   return (
     <div className={`border-b border-line last:border-b-0 ${open ? "is-open" : ""}`}>
-      <div className="flex items-start gap-3 p-4 md:gap-3.5 md:px-6 md:py-[18px]">
+      <div className="flex items-start gap-3 px-[18px] py-4 md:gap-3.5 md:px-[26px] md:py-[18px]">
         <div className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-[10px] border border-line-2 bg-surface text-[15px] font-medium">
           {item.logo ? <Image src={item.logo} alt="" width={40} height={40} className="size-full object-cover" /> : item.company.charAt(0)}
         </div>
@@ -59,7 +59,7 @@ function Row({ item, first }: { item: Entry; first: boolean }) {
         >
           <div className="min-h-0 overflow-hidden">
             <div
-              className={`px-4 pb-[18px] transition-[opacity,transform] duration-500 ease-out-soft motion-reduce:transition-none md:pr-6 md:pb-5 md:pl-[78px] ${
+              className={`px-[18px] pb-[18px] transition-[opacity,transform] duration-500 ease-out-soft motion-reduce:transition-none md:pr-[26px] md:pb-5 md:pl-[80px] ${
                 open ? "translate-y-0 opacity-100 delay-75" : "-translate-y-1.5 opacity-0"
               }`}
             >
