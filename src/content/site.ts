@@ -73,8 +73,10 @@ export const site = {
     kitten: {
       src: "/yuzen/index.html",
       title: "Yuzen, a black kitten in a flower meadow",
-      // The same meadow without the cat, shown while the live one loads.
-      stills: { day: "/banner/day.webp", night: "/banner/night.webp" },
+      // Yuzen sitting in the meadow, shown until the live one (or a phone's recording) is ready.
+      stills: { day: "/banner/yuzen-still-day.webp", night: "/banner/yuzen-still-night.webp" },
+      // Recordings for phones and tablets: `-phone` or `-wide`, then `-day` or `-night`, as .mp4 and its first frame as .webp.
+      loops: "/banner/yuzen",
     },
   },
 

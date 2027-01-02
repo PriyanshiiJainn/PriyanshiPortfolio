@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
 import { site } from "@/content/site";
+import { KittenLoop } from "./KittenLoop";
 import { isDark, useDark } from "./ThemeToggle";
 
 const LOOK_MS = 1500; // how long the cat looks at a tab; much longer and it gets up to chase it
@@ -17,17 +17,44 @@ const { src, title, stills } = site.hero.kitten;
 
 // The scene reads its time of day from `?hour=` in its address: early afternoon in light mode, deep night in dark.
 // Between the two its sky always passes through the evening.
-const sceneUrl = (dark: boolean, lite = false) => `${src}?hour=${dark ? 22 : 13}${lite ? "&lite" : ""}`;
+const sceneUrl = (dark: boolean) => `${src}?hour=${dark ? 22 : 13}`;
 const SKY_PACE = 1.4; // about 5 seconds from day to night; higher is faster (see scripts/tune-yuzen.mjs)
+
+const SMALL = "(max-width: 720px), (pointer: coarse)";
+const watchSmall = (changed: () => void) => {
+  const query = matchMedia(SMALL);
+  query.addEventListener("change", changed);
+  return () => query.removeEventListener("change", changed);
+};
+
+/**
+ * Yuzen in the banner: live on computers, a recording on phones and tablets. Until either is ready, a still of the same
+ * cat in the same place shows. It is a CSS background, so it needs no JavaScript and only the current theme's is loaded.
+ */
+export function Kitten() {
+  const dark = useDark();
+  const small = useSyncExternalStore<boolean | null>(watchSmall, () => matchMedia(SMALL).matches, () => null);
+  return (
+    <>
+      <div
+        aria-hidden
+        style={{ "--day": `url(${stills.day})`, "--night": `url(${stills.night})` } as CSSProperties}
+        className="absolute inset-0 bg-(image:--day) bg-cover bg-center dark:bg-(image:--night)"
+      >
+        <div className="blur-edges absolute inset-0" />
+      </div>
+      {dark !== null && small !== null && (small ? <KittenLoop dark={dark} /> : <LiveKitten dark={dark} />)}
+    </>
+  );
+}
 
 /**
  * Yuzen, the kitten in the meadow, filling the banner: a built copy of the cute-uzen project in public/yuzen.
- * A still of the empty meadow shows at once; the live scene loads after the page and fades in over it.
- * Phones and tablets get a lighter scene (see scripts/tune-yuzen.mjs), which also blurs its own edges.
+ * It starts loading at once, without waiting for the page's pictures, and fades in over the still.
  * It is day in light mode and night in dark mode. It stops drawing while out of view, and looks up at dock tabs when
  * they are hovered, focused or clicked. Listens on the parent, like DotField, so the dock needs no wiring.
  */
-export function Kitten() {
+function LiveKitten({ dark }: { dark: boolean }) {
   const box = useRef<HTMLDivElement>(null);
   const frame = useRef<HTMLIFrameElement>(null);
   const seen = useRef(true);
@@ -35,26 +62,10 @@ export function Kitten() {
   const resume = useRef<(() => void) | null>(null);
   const [url, setUrl] = useState<string | null>(null); // set once: changing it would reload the scene
   const [shown, setShown] = useState(false);
-  const [lite, setLite] = useState(false);
-  const [faded, setFaded] = useState(false); // fully faded in over the still
-  const dark = useDark();
 
-  // Start after everything else on the page.
   useEffect(() => {
-    let timer = 0;
-    const start = () => {
-      timer = window.setTimeout(() => {
-        const light = matchMedia("(max-width: 720px), (pointer: coarse)").matches;
-        setLite(light);
-        setUrl(sceneUrl(isDark(), light));
-      }, 50); // one paint first
-    };
-    if (document.readyState === "complete") start();
-    else window.addEventListener("load", start, { once: true });
-    return () => {
-      clearTimeout(timer);
-      window.removeEventListener("load", start);
-    };
+    const timer = window.setTimeout(() => setUrl(sceneUrl(isDark())), 50); // one paint first
+    return () => clearTimeout(timer);
   }, []);
 
   useEffect(() => {
@@ -65,26 +76,6 @@ export function Kitten() {
     io.observe(box.current!);
     return () => io.disconnect();
   }, []);
-
-  // On phones the scene draws half as often while the page scrolls, as it does by itself when its window loses focus.
-  useEffect(() => {
-    if (!lite) return;
-    let timer = 0;
-    const tell = (name: "blur" | "focus") => frame.current?.contentWindow?.dispatchEvent(new Event(name));
-    const onScroll = () => {
-      if (!timer) tell("blur");
-      clearTimeout(timer);
-      timer = window.setTimeout(() => {
-        timer = 0;
-        tell("focus");
-      }, 150);
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      clearTimeout(timer);
-      window.removeEventListener("scroll", onScroll);
-    };
-  }, [lite]);
 
   // The scene follows the cursor, so looking at a tab is a cursor move to that tab, taken back a moment later.
   useEffect(() => {
@@ -141,8 +132,7 @@ export function Kitten() {
         return draw(cb);
       }
       // Still painting its sky and hills, one small piece per frame: do several per frame, with regular breathers.
-      // Phones keep to one, so the page stays smooth meanwhile.
-      return !lite && ++n % 6 ? win.setTimeout(() => cb(win.performance.now()), 0) : draw(cb);
+      return ++n % 6 ? win.setTimeout(() => cb(win.performance.now()), 0) : draw(cb);
     };
     resume.current = () => {
       const waiting = held;
@@ -153,19 +143,17 @@ export function Kitten() {
 
   return (
     <div ref={box} className="absolute inset-0">
-      {dark !== null && <Image src={dark ? stills.night : stills.day} alt="" fill priority sizes="860px" className="object-cover" />}
       {url && (
         <iframe
           ref={frame}
           src={url}
           title={title}
           onLoad={(e) => onLoad(e.currentTarget)}
-          onTransitionEnd={() => setFaded(true)}
           tabIndex={-1}
           className={`relative block size-full border-0 transition-opacity duration-500 ${shown ? "" : "opacity-0"}`}
         />
       )}
-      {!(lite && faded) && <div aria-hidden className="blur-edges pointer-events-none absolute inset-0" />}
+      {shown && <div aria-hidden className="blur-edges pointer-events-none absolute inset-0" />}
     </div>
   );
 }
